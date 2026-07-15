@@ -31,12 +31,19 @@ html {
   text-rendering: optimizeLegibility;
 }
 
+html {
+  /* Clip horizontal overflow from breaking-frame art WITHOUT turning <body>
+     into a scroll container (which `overflow-x: hidden` would, by forcing
+     overflow-y to auto — that quirk breaks smooth anchor scrolling). */
+  overflow-x: clip;
+}
+
 body {
   margin: 0;
   background-color: var(--color-latte);
   color: var(--color-espresso);
   font-family: var(--font-sans);
-  overflow-x: hidden; /* keep breaking-frame art from causing sideways scroll */
+  overflow-x: clip;
 }
 
 /* Respect users who prefer reduced motion. */

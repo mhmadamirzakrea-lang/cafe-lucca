@@ -3,6 +3,7 @@ import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import About from './components/About'
 import PopularPicks from './components/PopularPicks'
+import MenuSection from './components/MenuSection'
 import Features from './components/Features'
 import SiteFooter from './components/SiteFooter'
 
@@ -16,6 +17,7 @@ export default function App() {
           <Hero />
           <About />
           <PopularPicks />
+          <MenuSection />
           <Features />
         </main>
         <SiteFooter />

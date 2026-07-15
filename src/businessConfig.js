@@ -34,6 +34,11 @@ export const businessConfig = {
     logo: null, // ⇐ EDIT  (e.g. '/logo.svg')
   },
 
+  // ── Currency ─────────────────────────────────────────────────────────────
+  // Single symbol prepended to EVERY price across the site (Popular Picks +
+  // full Menu). Change it once here.
+  currency: '$', // ⇐ EDIT
+
   // ── Navigation ───────────────────────────────────────────────────────────
   nav: {
     links: [
@@ -79,11 +84,11 @@ export const businessConfig = {
   },
 
   // ── Popular Picks (carousel) ─────────────────────────────────────────────
-  menu: {
+  // Prices use the top-level `currency` above.
+  popularPicks: {
     eyebrow: 'Popular Picks', // ⇐ EDIT
     title: 'Signature Drinks', // ⇐ EDIT
     subtitle: 'The regulars order these on repeat.', // ⇐ EDIT
-    currency: '$', // ⇐ EDIT
     products: [
       {
         name: 'Honey Oat Latte', // ⇐ EDIT
@@ -121,6 +126,81 @@ export const businessConfig = {
         badge: '', // ⇐ EDIT
       },
     ],
+  },
+
+  // ── Full Menu (tabbed / filterable) ──────────────────────────────────────
+  // The entire menu lives here — categories + items. Edit freely: names, descs,
+  // prices (numbers; the top-level `currency` is prepended automatically), and
+  // image paths. Images are plain public-folder paths (/images/...): drop the
+  // matching .jpg files into `public/images/` and they appear automatically —
+  // until then a clean placeholder is shown so the layout always works.
+  // Every field below is editable. // ⇐ EDIT
+  menu: [
+    {
+      id: 'espresso',
+      title: 'Espresso Based',
+      items: [
+        { name: 'Espresso', desc: 'Strong and bold — pure coffee in its truest form.', price: 3.2, img: '/images/menu-espresso.jpg' },
+        { name: 'Americano', desc: 'Espresso and hot water. Simple, smooth, mellow.', price: 3.6, img: '/images/menu-americano.jpg' },
+        { name: 'Latte', desc: 'Espresso and steamed milk. Creamy and comforting.', price: 4.4, img: '/images/menu-latte.jpg' },
+        { name: 'Cappuccino', desc: 'Espresso with equal steamed milk and foam. Rich and balanced.', price: 4.2, img: '/images/menu-cappuccino.jpg' },
+        { name: 'Flat White', desc: 'Espresso and steamed milk. Smooth, velvety, strong.', price: 4.6, img: '/images/menu-flat-white.jpg' },
+        { name: 'Mocha', desc: 'Espresso, chocolate and steamed milk. Coffee and chocolate in love.', price: 4.8, img: '/images/menu-mocha.jpg' },
+        { name: 'Macchiato', desc: 'Espresso with a splash of milk. Bold with a hint of soft.', price: 3.8, img: '/images/menu-macchiato.jpg' },
+      ],
+    },
+    {
+      id: 'milk',
+      title: 'Milk Based',
+      items: [
+        { name: 'Caffè Latte', desc: 'Espresso with lots of steamed milk. Mild, creamy, cozy.', price: 4.5, img: '/images/menu-caffe-latte.jpg' },
+        { name: 'Dirty Chai Latte', desc: 'Chai latte with a shot of espresso. Spiced, warm, energizing.', price: 4.9, img: '/images/menu-dirty-chai.jpg' },
+        { name: 'Matcha Latte', desc: 'Matcha and steamed milk. Earthy, calm, refreshing.', price: 4.9, img: '/images/menu-matcha-latte.jpg' },
+        { name: 'Golden Latte', desc: 'Turmeric, spices and steamed milk. Warm, cozy, healing.', price: 4.9, img: '/images/menu-golden-latte.jpg' },
+        { name: 'Hot Chocolate', desc: 'Chocolate and steamed milk. Sweet, rich, nostalgic.', price: 4.2, img: '/images/menu-hot-chocolate.jpg' },
+        { name: 'White Mocha', desc: 'Espresso, white chocolate and milk. Sweet, smooth, dreamy.', price: 4.8, img: '/images/menu-white-mocha.jpg' },
+      ],
+    },
+    {
+      id: 'iced',
+      title: 'Iced',
+      items: [
+        { name: 'Iced Americano', desc: 'Espresso, cold water and ice. Crisp, clean, refreshing.', price: 3.9, img: '/images/menu-iced-americano.jpg' },
+        { name: 'Iced Latte', desc: 'Espresso, milk and ice. Cool, smooth bliss.', price: 4.6, img: '/images/menu-iced-latte.jpg' },
+        { name: 'Iced Mocha', desc: 'Espresso, chocolate, milk and ice. A treat in a cup.', price: 4.9, img: '/images/menu-iced-mocha.jpg' },
+        { name: 'Cold Brew', desc: 'Steeped in cold water. Smooth, less acidic, strong.', price: 4.8, img: '/images/menu-cold-brew.jpg' },
+        { name: 'Nitro Cold Brew', desc: 'Cold brew infused with nitrogen. Velvety and bold.', price: 5.2, img: '/images/menu-nitro-cold-brew.jpg' },
+        { name: 'Iced Caramel Macchiato', desc: 'Milk, vanilla, espresso, ice and caramel. Sweet and beautiful.', price: 5.2, img: '/images/menu-iced-caramel-macchiato.jpg' },
+        { name: 'Iced Spanish Latte', desc: 'Espresso and sweetened condensed milk over ice. Sweet and bold.', price: 5.0, img: '/images/menu-iced-spanish-latte.jpg' },
+      ],
+    },
+    {
+      id: 'brewed',
+      title: 'Brewed',
+      items: [
+        { name: 'Drip Coffee', desc: 'Classic brewed coffee. Simple, balanced, reliable.', price: 3.0, img: '/images/menu-drip.jpg' },
+        { name: 'Pour Over', desc: 'Hand-poured perfection. Clean, aromatic, smooth.', price: 4.2, img: '/images/menu-pour-over.jpg' },
+        { name: 'French Press', desc: 'Steeped and pressed. Full-bodied and rich.', price: 4.0, img: '/images/menu-french-press.jpg' },
+        { name: 'Aeropress', desc: 'Smooth, rich, low acidity. Perfect balance.', price: 4.2, img: '/images/menu-aeropress.jpg' },
+      ],
+    },
+    {
+      id: 'specialty',
+      title: 'Specialty',
+      items: [
+        { name: 'Affogato', desc: 'Espresso over ice cream. Sweet, bold, indulgent.', price: 5.4, img: '/images/menu-affogato.jpg' },
+        { name: 'Irish Coffee', desc: 'Coffee, Irish whiskey, sugar and cream. Warm and strong.', price: 6.5, img: '/images/menu-irish-coffee.jpg' },
+        { name: 'Vietnamese', desc: 'Strong coffee, condensed milk and ice. Sweet and bold.', price: 4.8, img: '/images/menu-vietnamese.jpg' },
+        { name: 'Cloud Coffee', desc: 'Whipped coffee over milk. Light, fluffy, trendy.', price: 5.0, img: '/images/menu-cloud-coffee.jpg' },
+      ],
+    },
+  ],
+
+  // Optional heading copy for the full-menu section.
+  menuSection: {
+    eyebrow: 'The Full Menu', // ⇐ EDIT
+    title: 'Every Cup We Pour', // ⇐ EDIT
+    subtitle: 'Pick a category and explore — from single shots to slow specialties.', // ⇐ EDIT
   },
 
   // ── Features strip ───────────────────────────────────────────────────────

@@ -50,7 +50,7 @@ function ProductCard({ product, currency }) {
 }
 
 export default function PopularPicks() {
-  const { menu } = businessConfig
+  const { popularPicks, currency } = businessConfig
   const trackRef = useRef(null)
 
   const scrollBy = (dir) => {
@@ -61,21 +61,21 @@ export default function PopularPicks() {
   }
 
   return (
-    <section id="menu" className="relative py-24 sm:py-32">
+    <section id="picks" className="relative py-24 sm:py-32">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         {/* header row */}
         <div className="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-end">
           <div>
             <Reveal>
-              <p className="eyebrow text-caramel">{menu.eyebrow}</p>
+              <p className="eyebrow text-caramel">{popularPicks.eyebrow}</p>
             </Reveal>
             <Reveal delay={0.08}>
               <h2 className="font-display mt-3 text-4xl font-semibold tracking-tight text-espresso sm:text-5xl">
-                {menu.title}
+                {popularPicks.title}
               </h2>
             </Reveal>
             <Reveal delay={0.16}>
-              <p className="mt-3 text-lg text-espresso/60">{menu.subtitle}</p>
+              <p className="mt-3 text-lg text-espresso/60">{popularPicks.subtitle}</p>
             </Reveal>
           </div>
 
@@ -107,8 +107,8 @@ export default function PopularPicks() {
           ref={trackRef}
           className="no-scrollbar flex snap-x snap-mandatory gap-6 overflow-x-auto scroll-smooth px-5 pb-4 sm:px-8 lg:mx-auto lg:max-w-7xl"
         >
-          {menu.products.map((product) => (
-            <ProductCard key={product.name} product={product} currency={menu.currency} />
+          {popularPicks.products.map((product) => (
+            <ProductCard key={product.name} product={product} currency={currency} />
           ))}
           {/* trailing spacer so the last card isn't flush to the edge */}
           <div className="w-1 shrink-0" aria-hidden="true" />
