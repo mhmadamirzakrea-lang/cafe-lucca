@@ -1,0 +1,107 @@
+@import 'tailwindcss';
+
+/* ────────────────────────────────────────────────────────────────────────────
+   Café Lucca — warm, rich, sunlit palette (NOT dark, NOT orange).
+   Exposed as Tailwind theme tokens so utilities like `bg-cream`,
+   `text-espresso`, `bg-mocha`, `text-caramel` work everywhere.
+   ──────────────────────────────────────────────────────────────────────────── */
+@theme {
+  /* Palette */
+  --color-latte: #f1e4d3; /* warm latte cream — page background */
+  --color-cream: #fbf3e8; /* card cream */
+  --color-espresso: #2e1d14; /* espresso text (never a full-page bg) */
+  --color-caramel: #c8894b; /* caramel accent */
+  --color-terracotta: #b85c38; /* terracotta accent */
+  --color-mocha: #3b2a20; /* deep mocha — one contrast section + footer */
+  --color-sage: #4e6b52; /* muted sage-green — glossy leaves */
+
+  /* Soft tints for subtle fills / borders */
+  --color-latte-deep: #e7d4bd;
+  --color-cream-soft: #f6ead9;
+
+  /* Typography — self-hosted variable fonts (see main.jsx imports) */
+  --font-serif: 'Fraunces Variable', 'Fraunces', 'Playfair Display', Georgia, serif;
+  --font-sans: 'Inter Variable', 'Inter', ui-sans-serif, system-ui, sans-serif;
+}
+
+/* ── Base ──────────────────────────────────────────────────────────────── */
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-latte);
+  color: var(--color-espresso);
+  font-family: var(--font-sans);
+  overflow-x: hidden; /* keep breaking-frame art from causing sideways scroll */
+}
+
+/* Respect users who prefer reduced motion. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ── Reusable display type ─────────────────────────────────────────────── */
+.font-display {
+  font-family: var(--font-serif);
+  font-optical-sizing: auto;
+  letter-spacing: -0.01em;
+}
+
+/* Thin eyebrow label used above section titles. */
+.eyebrow {
+  font-family: var(--font-sans);
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  font-weight: 600;
+  font-size: 0.72rem;
+}
+
+/* ── Steam animation (rises + fades from the hero cup) ─────────────────── */
+@keyframes steam-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scaleX(1) scaleY(0.9);
+  }
+  25% {
+    opacity: 0.55;
+  }
+  70% {
+    opacity: 0.35;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-46px) scaleX(1.35) scaleY(1.25);
+  }
+}
+
+.steam {
+  animation: steam-rise 4.5s ease-in-out infinite;
+  transform-origin: bottom center;
+  filter: blur(5px);
+  will-change: transform, opacity;
+}
+
+/* Hide the native number-spinner / clean up inputs */
+input:focus {
+  outline: none;
+}
+
+/* Nice thin scrollbar for the horizontal carousel on webkit */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}

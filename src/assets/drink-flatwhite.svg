@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none">
+  <!-- PLACEHOLDER product image: Classic Flat White (top-down, latte art). -->
+  <defs>
+    <radialGradient id="fbg" cx="0.5" cy="0.42" r="0.62">
+      <stop offset="0%" stop-color="#fbf3e8" />
+      <stop offset="100%" stop-color="#e7cfae" />
+    </radialGradient>
+    <radialGradient id="fcup" cx="0.42" cy="0.4" r="0.7">
+      <stop offset="0%" stop-color="#e9d3b4" />
+      <stop offset="70%" stop-color="#cfa578" />
+      <stop offset="100%" stop-color="#b98a5f" />
+    </radialGradient>
+  </defs>
+  <circle cx="200" cy="200" r="176" fill="url(#fbg)" />
+  <!-- saucer -->
+  <circle cx="200" cy="210" r="150" fill="#f1e0c6" />
+  <circle cx="200" cy="210" r="150" fill="none" stroke="#d9c0a0" stroke-width="2" />
+  <!-- cup rim + crema -->
+  <circle cx="200" cy="200" r="112" fill="#fbf3e8" />
+  <circle cx="200" cy="200" r="100" fill="url(#fcup)" />
+  <!-- rosetta latte art -->
+  <g fill="#fbf3e8" opacity="0.92">
+    <path d="M200 130 C 208 160 208 210 200 262 C 192 210 192 160 200 130 Z" />
+    <path d="M200 168 C 176 176 160 190 150 208 C 176 202 192 194 200 184 Z" />
+    <path d="M200 168 C 224 176 240 190 250 208 C 224 202 208 194 200 184 Z" />
+    <path d="M200 196 C 178 204 164 216 156 232 C 178 226 192 218 200 210 Z" />
+    <path d="M200 196 C 222 204 236 216 244 232 C 222 226 208 218 200 210 Z" />
+  </g>
+</svg>

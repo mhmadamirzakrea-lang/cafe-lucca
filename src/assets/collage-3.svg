@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 640" fill="none" preserveAspectRatio="xMidYMid slice">
+  <!-- PLACEHOLDER photo: fresh roasted coffee beans (macro). -->
+  <defs>
+    <radialGradient id="c3" cx="0.4" cy="0.35" r="0.8">
+      <stop offset="0%" stop-color="#7a4a2a" />
+      <stop offset="100%" stop-color="#301a0d" />
+    </radialGradient>
+    <radialGradient id="c3bean" cx="0.35" cy="0.3" r="0.85">
+      <stop offset="0%" stop-color="#8a5636" />
+      <stop offset="60%" stop-color="#5b3620" />
+      <stop offset="100%" stop-color="#2c1608" />
+    </radialGradient>
+  </defs>
+  <rect width="500" height="640" fill="url(#c3)" />
+  <g>
+    <!-- a bed of beans -->
+    <g id="b3"><ellipse cx="0" cy="0" rx="46" ry="30" fill="url(#c3bean)" /><path d="M0 -26 C 10 -10 10 10 0 26 C -8 10 -8 -10 0 -26 Z" fill="#1f0f05" opacity="0.8" /></g>
+    <use href="#b3" transform="translate(90 110) rotate(-20)" />
+    <use href="#b3" transform="translate(220 90) rotate(15)" />
+    <use href="#b3" transform="translate(360 140) rotate(-8)" />
+    <use href="#b3" transform="translate(140 240) rotate(28)" />
+    <use href="#b3" transform="translate(300 250) rotate(-24)" />
+    <use href="#b3" transform="translate(430 260) rotate(10)" />
+    <use href="#b3" transform="translate(70 380) rotate(18)" />
+    <use href="#b3" transform="translate(230 400) rotate(-14)" />
+    <use href="#b3" transform="translate(390 410) rotate(32)" />
+    <use href="#b3" transform="translate(150 530) rotate(-30)" />
+    <use href="#b3" transform="translate(320 540) rotate(8)" />
+    <use href="#b3" transform="translate(450 520) rotate(-18)" />
+    <use href="#b3" transform="translate(30 250) rotate(40)" />
+  </g>
+  <!-- warm light gradient overlay -->
+  <rect width="500" height="640" fill="#c8894b" opacity="0.12" />
+</svg>

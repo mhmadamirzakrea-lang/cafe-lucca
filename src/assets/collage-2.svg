@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 640" fill="none" preserveAspectRatio="xMidYMid slice">
+  <!-- PLACEHOLDER photo: warm café interior in morning light. -->
+  <defs>
+    <linearGradient id="c2" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0%" stop-color="#f4e3c9" />
+      <stop offset="100%" stop-color="#b98a5f" />
+    </linearGradient>
+  </defs>
+  <rect width="500" height="640" fill="url(#c2)" />
+  <!-- window light shafts -->
+  <polygon points="60,0 180,0 120,640 20,640" fill="#fbf3e8" opacity="0.22" />
+  <polygon points="230,0 300,0 270,640 200,640" fill="#fbf3e8" opacity="0.16" />
+  <!-- counter -->
+  <rect x="0" y="470" width="500" height="170" fill="#3b2a20" opacity="0.8" />
+  <rect x="0" y="452" width="500" height="24" fill="#5e3a22" />
+  <!-- hanging lamps -->
+  <g stroke="#3b2a20" stroke-width="3" opacity="0.7">
+    <line x1="150" y1="0" x2="150" y2="120" /><line x1="300" y1="0" x2="300" y2="90" />
+  </g>
+  <path d="M126 120 L174 120 L164 150 L136 150 Z" fill="#c8894b" />
+  <path d="M280 90 L320 90 L312 116 L288 116 Z" fill="#c8894b" />
+  <!-- stools -->
+  <circle cx="120" cy="470" r="24" fill="#5e3a22" />
+  <circle cx="250" cy="470" r="24" fill="#5e3a22" />
+  <circle cx="380" cy="470" r="24" fill="#5e3a22" />
+</svg>

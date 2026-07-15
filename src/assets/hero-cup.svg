@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 760" fill="none">
+  <!-- ═══════════════════════════════════════════════════════════════════════
+       PLACEHOLDER hero cutout: coffee cup + dynamic splash bursting upward.
+       Swap for a real transparent PNG via businessConfig.js (hero.cupImage).
+       Designed to overflow / "break the frame" of the hero section.
+       ═══════════════════════════════════════════════════════════════════════ -->
+  <defs>
+    <radialGradient id="coffeeTop" cx="0.5" cy="0.35" r="0.75">
+      <stop offset="0%" stop-color="#6f4a2f" />
+      <stop offset="55%" stop-color="#4a2f1d" />
+      <stop offset="100%" stop-color="#33200f" />
+    </radialGradient>
+    <linearGradient id="splash" x1="0.2" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#8a5a34" />
+      <stop offset="45%" stop-color="#5e3a22" />
+      <stop offset="100%" stop-color="#3f2714" />
+    </linearGradient>
+    <linearGradient id="cupBody" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#fbf3e8" />
+      <stop offset="42%" stop-color="#f4e6d3" />
+      <stop offset="58%" stop-color="#efdcc4" />
+      <stop offset="100%" stop-color="#d9c1a4" />
+    </linearGradient>
+    <linearGradient id="cupShade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#00000000" />
+      <stop offset="100%" stop-color="#5b3d29" stop-opacity="0.28" />
+    </linearGradient>
+    <radialGradient id="saucer" cx="0.5" cy="0.4" r="0.7">
+      <stop offset="0%" stop-color="#fbf3e8" />
+      <stop offset="100%" stop-color="#cdb391" />
+    </radialGradient>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="2.2" />
+    </filter>
+  </defs>
+
+  <!-- soft ground shadow -->
+  <ellipse cx="310" cy="690" rx="200" ry="34" fill="#2e1d14" opacity="0.16" filter="url(#soft)" />
+
+  <!-- ── SPLASH crown rising & bursting out of the cup ──────────────────── -->
+  <g>
+    <path d="M175 300
+             C 168 232 150 176 196 132
+             C 214 176 214 214 236 214
+             C 250 168 240 96 292 74
+             C 300 132 288 190 314 196
+             C 340 176 356 118 404 130
+             C 392 182 360 216 380 240
+             C 420 220 470 226 486 268
+             C 452 286 408 282 420 316
+             C 388 300 356 292 330 300 Z"
+          fill="url(#splash)" />
+    <!-- splash rim highlight -->
+    <path d="M196 132 C 214 176 214 214 236 214 C 250 168 240 96 292 74"
+          stroke="#a9713f" stroke-width="5" stroke-linecap="round" opacity="0.5" fill="none" />
+    <!-- flying droplets -->
+    <circle cx="150" cy="150" r="13" fill="#5e3a22" />
+    <circle cx="120" cy="205" r="8" fill="#6f4526" />
+    <circle cx="470" cy="120" r="15" fill="#5e3a22" />
+    <circle cx="512" cy="180" r="9" fill="#6f4526" />
+    <circle cx="90" cy="120" r="6" fill="#7a4e2c" />
+    <circle cx="316" cy="52" r="10" fill="#6f4526" />
+    <circle cx="352" cy="70" r="6" fill="#7a4e2c" />
+    <ellipse cx="500" cy="240" rx="9" ry="12" fill="#5e3a22" transform="rotate(20 500 240)" />
+  </g>
+
+  <!-- ── CUP ────────────────────────────────────────────────────────────── -->
+  <!-- coffee surface (ellipse rim) -->
+  <ellipse cx="310" cy="322" rx="150" ry="40" fill="url(#coffeeTop)" />
+  <ellipse cx="310" cy="322" rx="150" ry="40" fill="none" stroke="#2b1a0e" stroke-opacity="0.4" stroke-width="2" />
+  <!-- crema ring -->
+  <ellipse cx="310" cy="322" rx="150" ry="40" fill="none" stroke="#b98a5f" stroke-width="6" opacity="0.5" />
+  <ellipse cx="278" cy="312" rx="52" ry="13" fill="#c79a6b" opacity="0.35" />
+
+  <!-- cup body -->
+  <path d="M172 322
+           C 172 322 178 470 196 530
+           C 210 578 250 606 310 606
+           C 370 606 410 578 424 530
+           C 442 470 448 322 448 322
+           C 448 322 400 356 310 356
+           C 220 356 172 322 172 322 Z"
+        fill="url(#cupBody)" />
+  <path d="M172 322 C 172 322 178 470 196 530 C 210 578 250 606 310 606 C 370 606 410 578 424 530 C 442 470 448 322 448 322"
+        fill="url(#cupShade)" />
+  <!-- left highlight on cup -->
+  <path d="M206 356 C 214 452 224 520 240 556" stroke="#ffffff" stroke-opacity="0.5" stroke-width="10" stroke-linecap="round" fill="none" />
+
+  <!-- handle -->
+  <path d="M448 380
+           C 512 366 548 402 540 448
+           C 532 494 486 506 448 496"
+        fill="none" stroke="url(#cupBody)" stroke-width="26" stroke-linecap="round" />
+  <path d="M448 380 C 512 366 548 402 540 448 C 532 494 486 506 448 496"
+        fill="none" stroke="#5b3d29" stroke-opacity="0.18" stroke-width="26" stroke-linecap="round" transform="translate(3 3)" />
+
+  <!-- saucer -->
+  <ellipse cx="310" cy="636" rx="196" ry="46" fill="url(#saucer)" />
+  <ellipse cx="310" cy="636" rx="196" ry="46" fill="none" stroke="#b89b78" stroke-width="2" opacity="0.6" />
+  <ellipse cx="310" cy="628" rx="150" ry="30" fill="#e8d3b6" opacity="0.7" />
+  <ellipse cx="310" cy="626" rx="150" ry="30" fill="none" stroke="#c7a983" stroke-width="2" opacity="0.5" />
+</svg>
