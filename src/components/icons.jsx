@@ -80,6 +80,14 @@ export function ArrowRightIcon({ className = 'w-5 h-5' }) {
   )
 }
 
+export function ChevronDownIcon({ className = 'w-5 h-5' }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" {...base} aria-hidden="true">
+      <path d="M6 9l6 6 6-6" />
+    </svg>
+  )
+}
+
 // Map used by the features strip so config can reference icons by name string.
 export const featureIcons = {
   delivery: TruckIcon,
