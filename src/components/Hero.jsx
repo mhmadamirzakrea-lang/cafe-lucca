@@ -76,7 +76,7 @@ export default function Hero() {
         className="pointer-events-none absolute inset-0 -z-10"
         style={{
           background:
-            'radial-gradient(60% 55% at 72% 30%, rgba(200,137,75,0.20), transparent 60%), radial-gradient(50% 50% at 10% 10%, rgba(251,243,232,0.7), transparent 70%)',
+            'radial-gradient(60% 55% at 72% 30%, color-mix(in srgb, var(--color-caramel) 24%, transparent), transparent 60%), radial-gradient(50% 50% at 10% 10%, color-mix(in srgb, var(--color-cream-card) 70%, transparent), transparent 70%)',
         }}
         aria-hidden="true"
       />
@@ -112,7 +112,7 @@ export default function Hero() {
             {hero.eyebrow}
           </motion.p>
 
-          <h1 className="font-display mt-4 text-5xl font-semibold leading-[0.98] tracking-tight text-espresso sm:text-6xl lg:text-7xl">
+          <h1 className="font-display mt-4 text-5xl font-semibold leading-[0.98] tracking-tight text-ink sm:text-6xl lg:text-7xl">
             {headlineLines.map((line, i) => (
               <motion.span
                 key={i}
@@ -130,7 +130,7 @@ export default function Hero() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.4 }}
-            className="mx-auto mt-6 max-w-md text-lg leading-relaxed text-espresso/70 md:mx-0"
+            className="mx-auto mt-6 max-w-md text-lg leading-relaxed text-ink/70 md:mx-0"
           >
             {hero.subhead}
           </motion.p>
@@ -143,13 +143,13 @@ export default function Hero() {
           >
             <a
               href={hero.primaryCta.href}
-              className="w-full rounded-full bg-caramel px-8 py-3.5 text-center text-base font-semibold text-white shadow-lg shadow-caramel/25 transition-all hover:-translate-y-0.5 hover:bg-terracotta hover:shadow-xl hover:shadow-terracotta/25 sm:w-auto"
+              className="w-full rounded-full bg-caramel px-8 py-3.5 text-center text-base font-semibold text-espresso shadow-btn transition-all hover:-translate-y-0.5 hover:bg-terracotta hover:text-cream sm:w-auto"
             >
               {hero.primaryCta.label}
             </a>
             <a
               href={hero.secondaryCta.href}
-              className="w-full rounded-full border-2 border-espresso/25 px-8 py-3.5 text-center text-base font-semibold text-espresso transition-all hover:-translate-y-0.5 hover:border-espresso/50 hover:bg-espresso/5 sm:w-auto"
+              className="w-full rounded-full border-2 border-ink/25 px-8 py-3.5 text-center text-base font-semibold text-ink transition-all hover:-translate-y-0.5 hover:border-ink/50 hover:bg-ink/5 sm:w-auto"
             >
               {hero.secondaryCta.label}
             </a>
@@ -165,7 +165,7 @@ export default function Hero() {
               <span className="font-display text-2xl font-semibold text-terracotta">
                 {hero.stat.value}
               </span>
-              <span className="text-sm text-espresso/60">{hero.stat.label}</span>
+              <span className="text-sm text-ink/60">{hero.stat.label}</span>
             </motion.div>
           )}
         </div>
@@ -179,7 +179,7 @@ export default function Hero() {
               className="absolute left-1/2 top-1/2 -z-10 h-72 w-72 -translate-x-1/2 -translate-y-1/2 rounded-full sm:h-96 sm:w-96"
               style={{
                 background:
-                  'radial-gradient(circle, rgba(184,92,56,0.22), rgba(200,137,75,0.10) 45%, transparent 70%)',
+                  'radial-gradient(circle, color-mix(in srgb, var(--color-terracotta) 26%, transparent), color-mix(in srgb, var(--color-caramel) 14%, transparent) 45%, transparent 70%)',
               }}
               aria-hidden="true"
             />
@@ -197,7 +197,7 @@ export default function Hero() {
               src={hero.cupImage}
               alt={hero.cupAlt}
               style={{ y: cupScrollY, x: cupMX, translateY: cupMY }}
-              className="absolute left-1/2 bottom-0 w-[132%] max-w-none -translate-x-1/2 drop-shadow-[0_35px_45px_rgba(46,29,20,0.28)]"
+              className="absolute left-1/2 bottom-0 w-[132%] max-w-none -translate-x-1/2 drop-shadow-cup"
               animate={{ translateY: [0, -14, 0] }}
               transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
             />

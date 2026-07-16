@@ -39,6 +39,24 @@ export const businessConfig = {
   // full Menu). Change it once here.
   currency: '$', // ⇐ EDIT
 
+  // ── Palette ──────────────────────────────────────────────────────────────
+  // Rich, immersive "inside a cup of coffee" colors. Edit here — these are
+  // applied to CSS variables at runtime (see applyPalette in App.jsx), so every
+  // Tailwind color utility across the site updates from this one object.
+  // Keys map 1:1 to tokens: `espresso` -> bg-espresso / text-espresso, etc.
+  palette: {
+    espresso: '#241009', // ⇐ EDIT  darkest — About + footer backgrounds
+    mocha: '#3A2417', // ⇐ EDIT  deep section background
+    'coffee-brown': '#4A3120', // ⇐ EDIT  cards on dark sections
+    'latte-cream': '#EBDAC4', // ⇐ EDIT  light section backgrounds (warm, not white)
+    'cream-card': '#F5EADB', // ⇐ EDIT  light card background
+    cream: '#F3E7D6', // ⇐ EDIT  text on dark sections
+    ink: '#2A1A12', // ⇐ EDIT  espresso ink — text on light sections
+    caramel: '#C6873F', // ⇐ EDIT  primary accent / buttons
+    terracotta: '#B15A34', // ⇐ EDIT  secondary accent
+    sage: '#4E6B52', // ⇐ EDIT  glossy leaf tint only
+  },
+
   // ── Navigation ───────────────────────────────────────────────────────────
   nav: {
     links: [
@@ -67,15 +85,21 @@ export const businessConfig = {
 
   // ── About / "More Than Just Coffee" ──────────────────────────────────────
   about: {
-    eyebrow: 'Since 2014', // ⇐ EDIT
-    title: 'More Than\nJust Coffee', // ⇐ EDIT
+    eyebrow: 'Our Story', // ⇐ EDIT  (small-caps label)
+    title: 'More Than Just Coffee', // ⇐ EDIT
+    accentWord: 'Coffee', // ⇐ EDIT  (this word in the title renders in caramel)
     body: 'We source in tiny lots, roast in-house every week, and pull every shot like it matters — because it does. Pull up a chair; the good stuff takes a moment.', // ⇐ EDIT
+    // Each value point pairs a lucide-react icon name with its label.
+    // icon options: any lucide-react icon (e.g. Leaf, Flame, Coffee, Heart).
     valueProps: [
-      'Ethically sourced, single-origin beans', // ⇐ EDIT
-      'Roasted in-house, in small weekly batches', // ⇐ EDIT
-      'Oat, almond & house-made syrups, always', // ⇐ EDIT
-      'A slow, sunlit room that welcomes you to stay', // ⇐ EDIT
+      { icon: 'Leaf', text: 'Ethically sourced, single-origin beans' }, // ⇐ EDIT
+      { icon: 'Flame', text: 'Roasted in-house, in small weekly batches' }, // ⇐ EDIT
+      { icon: 'Coffee', text: 'Oat, almond & house-made syrups, always' }, // ⇐ EDIT
+      { icon: 'Heart', text: 'A slow, sunlit room that welcomes you to stay' }, // ⇐ EDIT
     ],
+    cta: { label: 'Learn More', href: '#menu' }, // ⇐ EDIT
+    // (Optional) photo collage — not used by the current About design, kept
+    // here in case you want to reintroduce imagery later.
     collage: [
       { src: collage1, alt: 'Barista pouring latte art' }, // ⇐ EDIT
       { src: collage2, alt: 'Warm café interior in morning light' }, // ⇐ EDIT

@@ -44,11 +44,11 @@ function Newsletter() {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder={newsletter.placeholder}
-            className="w-full rounded-full border border-cream/20 bg-mocha/40 px-6 py-3.5 text-cream placeholder-cream/40 transition-colors focus:border-caramel focus:ring-2 focus:ring-caramel/40"
+            className="w-full rounded-full border border-cream/20 bg-coffee-brown/50 px-6 py-3.5 text-cream placeholder-cream/40 transition-colors focus:border-caramel focus:ring-2 focus:ring-caramel/40"
           />
           <button
             type="submit"
-            className="shrink-0 rounded-full bg-caramel px-7 py-3.5 font-semibold text-white transition-all hover:-translate-y-0.5 hover:bg-terracotta"
+            className="shrink-0 rounded-full bg-caramel px-7 py-3.5 font-semibold text-espresso transition-all hover:-translate-y-0.5 hover:bg-terracotta hover:text-cream"
           >
             {newsletter.buttonLabel}
           </button>
@@ -62,7 +62,7 @@ export default function SiteFooter() {
   const { brand, footer, decor } = businessConfig
 
   return (
-    <footer id="contact" className="relative overflow-hidden bg-mocha text-cream">
+    <footer id="contact" className="relative overflow-hidden bg-espresso text-cream">
       {/* beans subtly framing the corners */}
       <img
         src={decor.beans}

@@ -1,27 +1,41 @@
 @import 'tailwindcss';
 
 /* ────────────────────────────────────────────────────────────────────────────
-   Café Lucca — warm, rich, sunlit palette (NOT dark, NOT orange).
-   Exposed as Tailwind theme tokens so utilities like `bg-cream`,
-   `text-espresso`, `bg-mocha`, `text-caramel` work everywhere.
+   Café Lucca — rich, immersive "inside a cup of coffee" palette
+   (deep browns, warm creams; NOT orange, NOT neon).
+
+   These values MIRROR `businessConfig.palette`, which re-applies them onto
+   :root at runtime — so edit colors THERE (one place). They're duplicated here
+   only so Tailwind can generate the utilities (bg-espresso, text-caramel, …)
+   and so first paint is correct before JS runs.
    ──────────────────────────────────────────────────────────────────────────── */
 @theme {
   /* Palette */
-  --color-latte: #f1e4d3; /* warm latte cream — page background */
-  --color-cream: #fbf3e8; /* card cream */
-  --color-espresso: #2e1d14; /* espresso text (never a full-page bg) */
-  --color-caramel: #c8894b; /* caramel accent */
-  --color-terracotta: #b85c38; /* terracotta accent */
-  --color-mocha: #3b2a20; /* deep mocha — one contrast section + footer */
-  --color-sage: #4e6b52; /* muted sage-green — glossy leaves */
-
-  /* Soft tints for subtle fills / borders */
-  --color-latte-deep: #e7d4bd;
-  --color-cream-soft: #f6ead9;
+  --color-espresso: #241009; /* darkest — About + footer backgrounds */
+  --color-mocha: #3a2417; /* deep section background */
+  --color-coffee-brown: #4a3120; /* cards on dark sections */
+  --color-latte-cream: #ebdac4; /* light section backgrounds (warm, not white) */
+  --color-cream-card: #f5eadb; /* light card background */
+  --color-cream: #f3e7d6; /* text / ink on dark sections */
+  --color-ink: #2a1a12; /* espresso ink — text on light sections */
+  --color-caramel: #c6873f; /* primary accent / buttons */
+  --color-terracotta: #b15a34; /* secondary accent */
+  --color-sage: #4e6b52; /* glossy leaf tint only */
 
   /* Typography — self-hosted variable fonts (see main.jsx imports) */
   --font-serif: 'Fraunces Variable', 'Fraunces', 'Playfair Display', Georgia, serif;
   --font-sans: 'Inter Variable', 'Inter', ui-sans-serif, system-ui, sans-serif;
+
+  /* Warm, espresso-tinted shadows (centralized so no hard-coded shadow colors
+     live in components). */
+  --shadow-card: 0 18px 42px -26px color-mix(in srgb, var(--color-espresso) 70%, transparent);
+  --shadow-card-hover: 0 30px 58px -24px color-mix(in srgb, var(--color-espresso) 62%, transparent);
+  --shadow-soft: 0 20px 50px -30px color-mix(in srgb, var(--color-espresso) 58%, transparent);
+  --shadow-nav: 0 8px 30px -12px color-mix(in srgb, var(--color-espresso) 48%, transparent);
+  --shadow-btn: 0 14px 30px -12px color-mix(in srgb, var(--color-caramel) 55%, transparent);
+
+  /* Drop-shadow (filter) for the breaking-frame hero cup. */
+  --drop-shadow-cup: 0 35px 45px color-mix(in srgb, var(--color-espresso) 42%, transparent);
 }
 
 /* ── Base ──────────────────────────────────────────────────────────────── */
@@ -40,8 +54,8 @@ html {
 
 body {
   margin: 0;
-  background-color: var(--color-latte);
-  color: var(--color-espresso);
+  background-color: var(--color-latte-cream);
+  color: var(--color-ink);
   font-family: var(--font-sans);
   overflow-x: clip;
 }

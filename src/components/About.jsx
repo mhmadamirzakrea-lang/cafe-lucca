@@ -1,8 +1,26 @@
 import { useRef } from 'react'
 import { motion, useScroll, useTransform } from 'framer-motion'
+import { Leaf, Flame, Coffee, Heart, ArrowRight } from 'lucide-react'
 import { businessConfig } from '../businessConfig'
 import Reveal from './Reveal'
-import { CheckIcon } from './icons'
+
+// Map lucide icon names (from config) to components. Add more as needed.
+const iconMap = { Leaf, Flame, Coffee, Heart }
+
+// Render the headline with the configured accent word in caramel.
+function AccentTitle({ title, accentWord }) {
+  if (!accentWord || !title.includes(accentWord)) {
+    return <>{title}</>
+  }
+  const [before, after] = title.split(accentWord)
+  return (
+    <>
+      {before}
+      <span className="text-caramel">{accentWord}</span>
+      {after}
+    </>
+  )
+}
 
 export default function About() {
   const { about, decor } = businessConfig
@@ -11,103 +29,77 @@ export default function About() {
     target: ref,
     offset: ['start end', 'end start'],
   })
-  const leafY = useTransform(scrollYProgress, [0, 1], [40, -60])
-  const titleLines = about.title.split('\n')
+  const leafY = useTransform(scrollYProgress, [0, 1], [60, -60])
 
   return (
-    <section id="about" ref={ref} className="relative overflow-hidden py-24 sm:py-32">
-      {/* leaf accent bleeding in from the left edge */}
+    <section
+      id="about"
+      ref={ref}
+      className="relative overflow-hidden bg-espresso py-24 text-cream sm:py-32"
+    >
+      {/* glossy coffee leaf bleeding in from the bottom-left corner for depth */}
       <motion.img
         src={decor.leaf}
         alt=""
         aria-hidden="true"
         loading="lazy"
         style={{ y: leafY }}
-        className="pointer-events-none absolute -left-24 top-10 z-0 w-52 rotate-[8deg] opacity-40 blur-[2px] sm:w-72"
+        className="pointer-events-none absolute -left-24 bottom-0 z-0 w-64 rotate-[12deg] opacity-30 blur-[2px] sm:w-80"
+      />
+      {/* faint warm glow top-right */}
+      <div
+        className="pointer-events-none absolute inset-0 -z-0"
+        style={{
+          background:
+            'radial-gradient(45% 45% at 88% 12%, color-mix(in srgb, var(--color-caramel) 16%, transparent), transparent 70%)',
+        }}
+        aria-hidden="true"
       />
 
-      <div className="mx-auto grid max-w-7xl items-center gap-14 px-5 sm:px-8 md:grid-cols-2 md:gap-16">
-        {/* ── Image collage ─────────────────────────────────────────────── */}
-        <div className="relative">
-          <div className="grid grid-cols-5 grid-rows-6 gap-4 [aspect-ratio:5/6]">
-            <Reveal
-              y={40}
-              className="col-span-3 row-span-4 overflow-hidden rounded-[2rem] shadow-xl shadow-espresso/10"
-            >
-              <img
-                src={about.collage[0].src}
-                alt={about.collage[0].alt}
-                loading="lazy"
-                className="h-full w-full object-cover"
-              />
-            </Reveal>
-            <Reveal
-              y={40}
-              delay={0.12}
-              className="col-span-2 row-span-3 self-end overflow-hidden rounded-[2rem] shadow-xl shadow-espresso/10"
-            >
-              <img
-                src={about.collage[1].src}
-                alt={about.collage[1].alt}
-                loading="lazy"
-                className="h-full w-full object-cover"
-              />
-            </Reveal>
-            <Reveal
-              y={40}
-              delay={0.24}
-              className="col-span-3 col-start-3 row-span-2 overflow-hidden rounded-[2rem] shadow-xl shadow-espresso/10"
-            >
-              <img
-                src={about.collage[2].src}
-                alt={about.collage[2].alt}
-                loading="lazy"
-                className="h-full w-full object-cover"
-              />
-            </Reveal>
-          </div>
-
-          {/* floating "since" badge */}
-          <Reveal
-            delay={0.3}
-            className="absolute -bottom-5 left-6 rounded-2xl bg-mocha px-5 py-4 text-cream shadow-2xl"
-          >
-            <p className="font-display text-2xl font-semibold leading-none">10+</p>
-            <p className="mt-1 text-xs text-cream/70">years of pour</p>
-          </Reveal>
-        </div>
-
-        {/* ── Copy + value props ────────────────────────────────────────── */}
+      <div className="relative z-10 mx-auto grid max-w-7xl items-center gap-12 px-5 sm:px-8 md:grid-cols-2 md:gap-16">
+        {/* ── Left: eyebrow, headline, body, CTA ─────────────────────────── */}
         <div>
           <Reveal>
             <p className="eyebrow text-caramel">{about.eyebrow}</p>
           </Reveal>
           <Reveal delay={0.08}>
-            <h2 className="font-display mt-4 text-4xl font-semibold leading-[1.02] tracking-tight text-espresso sm:text-5xl">
-              {titleLines.map((line, i) => (
-                <span key={i} className="block">
-                  {line}
-                </span>
-              ))}
+            <h2 className="font-display mt-4 text-4xl font-semibold leading-[1.05] tracking-tight text-cream sm:text-5xl lg:text-6xl">
+              <AccentTitle title={about.title} accentWord={about.accentWord} />
             </h2>
           </Reveal>
           <Reveal delay={0.16}>
-            <p className="mt-6 max-w-lg text-lg leading-relaxed text-espresso/70">
-              {about.body}
-            </p>
+            <p className="mt-6 max-w-md text-lg leading-relaxed text-cream/75">{about.body}</p>
           </Reveal>
-
-          <ul className="mt-9 space-y-4">
-            {about.valueProps.map((prop, i) => (
-              <Reveal as="li" key={prop} delay={0.2 + i * 0.09} className="flex items-start gap-3.5">
-                <span className="mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-full bg-sage/15 text-sage">
-                  <CheckIcon className="h-4 w-4" />
-                </span>
-                <span className="text-base font-medium text-espresso/85">{prop}</span>
-              </Reveal>
-            ))}
-          </ul>
+          <Reveal delay={0.24}>
+            <a
+              href={about.cta.href}
+              className="group mt-9 inline-flex items-center gap-2 rounded-full bg-caramel px-8 py-3.5 text-base font-semibold text-espresso shadow-btn transition-all hover:-translate-y-0.5 hover:bg-terracotta hover:text-cream"
+            >
+              {about.cta.label}
+              <ArrowRight className="h-5 w-5 transition-transform duration-300 group-hover:translate-x-1" />
+            </a>
+          </Reveal>
         </div>
+
+        {/* ── Right: value points with caramel-outlined icon badges ──────── */}
+        <ul className="space-y-6">
+          {about.valueProps.map((prop, i) => {
+            const Icon = iconMap[prop.icon] || Coffee
+            return (
+              <Reveal
+                as="li"
+                key={prop.text}
+                delay={0.15 + i * 0.1}
+                className="flex items-center gap-5"
+              >
+                <span className="grid h-14 w-14 shrink-0 place-items-center rounded-full border-2 border-caramel/60 text-caramel">
+                  <Icon className="h-6 w-6" strokeWidth={1.8} />
+                </span>
+                <span className="text-lg font-medium text-cream/90">{prop.text}</span>
+              </Reveal>
+            )
+          })}
+        </ul>
       </div>
     </section>
   )
