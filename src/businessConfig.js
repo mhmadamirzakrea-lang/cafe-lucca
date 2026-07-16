@@ -45,16 +45,14 @@ export const businessConfig = {
   // Tailwind color utility across the site updates from this one object.
   // Keys map 1:1 to tokens: `espresso` -> bg-espresso / text-espresso, etc.
   palette: {
-    espresso: '#241009', // ⇐ EDIT  darkest — About + footer backgrounds
-    mocha: '#3A2417', // ⇐ EDIT  deep section background
-    'coffee-brown': '#4A3120', // ⇐ EDIT  cards on dark sections
-    'latte-cream': '#EBDAC4', // ⇐ EDIT  light section backgrounds (warm, not white)
-    'cream-card': '#F5EADB', // ⇐ EDIT  light card background
-    cream: '#F3E7D6', // ⇐ EDIT  text on dark sections
-    ink: '#2A1A12', // ⇐ EDIT  espresso ink — text on light sections
-    caramel: '#C6873F', // ⇐ EDIT  primary accent / buttons
+    espresso: '#201009', // ⇐ EDIT  darkest — page base, hero, footer
+    mocha: '#2A150C', // ⇐ EDIT  mid section layer
+    'coffee-brown': '#33200F', // ⇐ EDIT  cards + deeper feature band
+    cream: '#F3E7D6', // ⇐ EDIT  warm cream — headings / strong text
+    'cream-muted': '#C9B79F', // ⇐ EDIT  muted cream — body copy
+    caramel: '#C6873F', // ⇐ EDIT  primary accent / buttons / highlights
     terracotta: '#B15A34', // ⇐ EDIT  secondary accent
-    sage: '#4E6B52', // ⇐ EDIT  glossy leaf tint only
+    sage: '#4E6B52', // ⇐ EDIT  glossy dark-green leaf tint only
   },
 
   // ── Navigation ───────────────────────────────────────────────────────────
@@ -71,21 +69,28 @@ export const businessConfig = {
 
   // ── Hero ─────────────────────────────────────────────────────────────────
   hero: {
-    eyebrow: 'Slow-roasted · Small batch', // ⇐ EDIT
-    headline: 'A Warmer Way\nto Start Your Day', // ⇐ EDIT  (\n forces a line break)
+    eyebrow: 'Rich. Smooth. Perfect.', // ⇐ EDIT  (script accent label)
+    headline: 'A Warmer Way\nto Start Your Day', // ⇐ EDIT  (\n = line break; last line renders in caramel)
     subhead:
       'Sun-drenched mornings, single-origin beans, and that first unhurried sip. Café Lucca is where the city slows down.', // ⇐ EDIT
     primaryCta: { label: 'Explore the Menu', href: '#menu' }, // ⇐ EDIT
     secondaryCta: { label: 'Our Story', href: '#about' }, // ⇐ EDIT
-    cupImage: heroCup, // ⇐ EDIT  (the breaking-frame cup + splash)
+    // Real breaking-frame cup: drop a transparent PNG at the path below.
+    // Until it exists, the bundled SVG cutout (cupFallback) is shown.
+    cupImage: '/images/hero-cup-splash.png', // ⇐ EDIT
+    cupFallback: heroCup, // ⇐ EDIT  (placeholder shown if the PNG is missing)
     cupAlt: 'A cup of Café Lucca coffee with a dynamic splash bursting out', // ⇐ EDIT
-    // Small trust stat shown under the buttons.
-    stat: { value: '4.9★', label: 'from 2,400+ regulars' }, // ⇐ EDIT
+    // Row of small trust badges (lucide icon names + labels).
+    badges: [
+      { icon: 'Bean', label: 'Premium Beans' }, // ⇐ EDIT
+      { icon: 'Flame', label: 'Expertly Roasted' }, // ⇐ EDIT
+      { icon: 'Heart', label: 'Made With Love' }, // ⇐ EDIT
+    ],
   },
 
   // ── About / "More Than Just Coffee" ──────────────────────────────────────
   about: {
-    eyebrow: 'Our Story', // ⇐ EDIT  (small-caps label)
+    eyebrow: 'About Us', // ⇐ EDIT  (script accent label)
     title: 'More Than Just Coffee', // ⇐ EDIT
     accentWord: 'Coffee', // ⇐ EDIT  (this word in the title renders in caramel)
     body: 'We source in tiny lots, roast in-house every week, and pull every shot like it matters — because it does. Pull up a chair; the good stuff takes a moment.', // ⇐ EDIT
@@ -110,9 +115,10 @@ export const businessConfig = {
   // ── Popular Picks (carousel) ─────────────────────────────────────────────
   // Prices use the top-level `currency` above.
   popularPicks: {
-    eyebrow: 'Popular Picks', // ⇐ EDIT
-    title: 'Signature Drinks', // ⇐ EDIT
+    eyebrow: 'Our Signature', // ⇐ EDIT  (script accent label)
+    title: 'Popular Picks', // ⇐ EDIT
     subtitle: 'The regulars order these on repeat.', // ⇐ EDIT
+    viewAllCta: { label: 'View Full Menu', href: '#menu' }, // ⇐ EDIT  (button below the carousel)
     products: [
       {
         name: 'Honey Oat Latte', // ⇐ EDIT
@@ -237,7 +243,7 @@ export const businessConfig = {
 
   // ── Newsletter ───────────────────────────────────────────────────────────
   newsletter: {
-    title: 'Join the morning list', // ⇐ EDIT
+    title: 'Stay in the Loop', // ⇐ EDIT
     subtitle: 'Seasonal roasts, quiet-hour invites, and the occasional free pastry. No spam.', // ⇐ EDIT
     placeholder: 'you@example.com', // ⇐ EDIT
     buttonLabel: 'Subscribe', // ⇐ EDIT
@@ -249,23 +255,26 @@ export const businessConfig = {
     blurb: 'A warm, sunlit specialty coffee house. Slow mornings encouraged.', // ⇐ EDIT
     columns: [
       {
-        heading: 'Visit', // ⇐ EDIT
+        heading: 'Quick Links', // ⇐ EDIT
         links: [
-          { label: 'Find Us', href: '#contact' }, // ⇐ EDIT
-          { label: 'Hours', href: '#contact' }, // ⇐ EDIT
-          { label: 'Reservations', href: '#contact' }, // ⇐ EDIT
+          { label: 'Home', href: '#home' }, // ⇐ EDIT
+          { label: 'About', href: '#about' }, // ⇐ EDIT
+          { label: 'Menu', href: '#menu' }, // ⇐ EDIT
+          { label: 'Popular Picks', href: '#picks' }, // ⇐ EDIT
         ],
       },
       {
-        heading: 'Explore', // ⇐ EDIT
+        heading: 'Customer Care', // ⇐ EDIT
         links: [
-          { label: 'Menu', href: '#menu' }, // ⇐ EDIT
-          { label: 'Our Story', href: '#about' }, // ⇐ EDIT
-          { label: 'Perks', href: '#perks' }, // ⇐ EDIT
+          { label: 'Perks & Rewards', href: '#perks' }, // ⇐ EDIT
+          { label: 'Reservations', href: '#contact' }, // ⇐ EDIT
+          { label: 'Hours', href: '#contact' }, // ⇐ EDIT
         ],
       },
     ],
+    // Rendered under the "Contact Us" heading.
     contact: {
+      heading: 'Contact Us', // ⇐ EDIT
       address: '18 Maple Court, Old Town', // ⇐ EDIT
       phone: '(555) 019-2043', // ⇐ EDIT
       email: 'hello@cafelucca.co', // ⇐ EDIT

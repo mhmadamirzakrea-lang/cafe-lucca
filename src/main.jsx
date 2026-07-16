@@ -5,6 +5,7 @@ import { createRoot } from 'react-dom/client'
 // Inter = clean body sans.
 import '@fontsource-variable/fraunces'
 import '@fontsource-variable/inter'
+import '@fontsource-variable/dancing-script'
 import './index.css'
 import App from './App.jsx'
 

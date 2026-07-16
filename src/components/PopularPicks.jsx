@@ -1,18 +1,19 @@
 import { useRef } from 'react'
 import { motion } from 'framer-motion'
+import { ShoppingCart, ArrowRight } from 'lucide-react'
 import { businessConfig } from '../businessConfig'
 import Reveal from './Reveal'
-import { PlusIcon, ArrowLeftIcon, ArrowRightIcon } from './icons'
+import { ArrowLeftIcon, ArrowRightIcon } from './icons'
 
 function ProductCard({ product, currency }) {
   return (
     <motion.article
       whileHover={{ y: -8 }}
       transition={{ type: 'spring', stiffness: 300, damping: 22 }}
-      className="group relative flex w-[276px] shrink-0 snap-start flex-col overflow-hidden rounded-[1.5rem] border border-cream/10 bg-coffee-brown shadow-card ring-1 ring-espresso/20 transition-shadow duration-300 hover:shadow-card-hover sm:w-[300px]"
+      className="group relative flex w-[276px] shrink-0 snap-start flex-col overflow-hidden rounded-[1.5rem] border border-cream/10 bg-coffee-brown shadow-card transition-shadow duration-300 hover:shadow-glow sm:w-[300px]"
     >
       {/* image area on top */}
-      <div className="relative aspect-[4/3] overflow-hidden bg-espresso/40">
+      <div className="relative aspect-[4/3] overflow-hidden bg-espresso/50">
         {product.badge && (
           <span className="absolute left-4 top-4 z-10 rounded-full bg-caramel px-3 py-1 text-xs font-semibold text-espresso shadow-sm">
             {product.badge}
@@ -26,7 +27,7 @@ function ProductCard({ product, currency }) {
         />
       </div>
 
-      {/* body: name + price row, description, add button bottom-right */}
+      {/* body: name + price row, description, cart button bottom-right */}
       <div className="flex flex-1 flex-col p-5">
         <div className="flex items-baseline justify-between gap-3">
           <h3 className="font-display text-xl font-semibold text-cream">{product.name}</h3>
@@ -35,7 +36,7 @@ function ProductCard({ product, currency }) {
             {Number(product.price).toFixed(2)}
           </span>
         </div>
-        <p className="mt-2 flex-1 text-sm leading-relaxed text-cream/60">{product.desc}</p>
+        <p className="mt-2 flex-1 text-sm leading-relaxed text-cream-muted">{product.desc}</p>
 
         <div className="mt-4 flex justify-end">
           <button
@@ -43,7 +44,7 @@ function ProductCard({ product, currency }) {
             aria-label={`Add ${product.name} to order`}
             className="grid h-10 w-10 place-items-center rounded-full bg-caramel text-espresso transition-all hover:scale-105 hover:bg-cream active:scale-95"
           >
-            <PlusIcon className="h-5 w-5" />
+            <ShoppingCart className="h-4.5 w-4.5" strokeWidth={1.9} />
           </button>
         </div>
       </div>
@@ -59,7 +60,7 @@ function ArrowButton({ dir, onClick }) {
       type="button"
       onClick={onClick}
       aria-label={isLeft ? 'Previous drinks' : 'Next drinks'}
-      className={`absolute top-1/2 z-20 hidden h-12 w-12 -translate-y-1/2 place-items-center rounded-full bg-espresso text-cream shadow-card ring-1 ring-cream/10 transition-all hover:scale-105 hover:bg-caramel hover:text-espresso sm:grid ${
+      className={`absolute top-1/2 z-20 hidden h-12 w-12 -translate-y-1/2 place-items-center rounded-full border border-cream/15 bg-mocha text-cream shadow-card transition-all hover:scale-105 hover:bg-caramel hover:text-espresso sm:grid ${
         isLeft ? 'left-1 sm:left-3' : 'right-1 sm:right-3'
       }`}
     >
@@ -69,7 +70,7 @@ function ArrowButton({ dir, onClick }) {
 }
 
 export default function PopularPicks() {
-  const { popularPicks, currency } = businessConfig
+  const { popularPicks, currency, decor } = businessConfig
   const trackRef = useRef(null)
 
   const scrollBy = (dir) => {
@@ -80,20 +81,31 @@ export default function PopularPicks() {
   }
 
   return (
-    <section id="picks" className="relative py-24 sm:py-32">
+    <section id="picks" className="relative overflow-hidden bg-espresso py-24 sm:py-32">
+      {/* beans subtly scattered at the section edge */}
+      <img
+        src={decor.beans}
+        alt=""
+        aria-hidden="true"
+        loading="lazy"
+        className="pointer-events-none absolute -left-20 top-10 w-52 opacity-20 blur-[1px]"
+      />
+
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         {/* header */}
         <div className="text-center">
           <Reveal>
-            <p className="eyebrow text-caramel">{popularPicks.eyebrow}</p>
+            <p className="eyebrow-script text-caramel">{popularPicks.eyebrow}</p>
           </Reveal>
           <Reveal delay={0.08}>
-            <h2 className="font-display mt-3 text-4xl font-semibold tracking-tight text-ink sm:text-5xl">
+            <h2 className="font-display mt-2 text-4xl font-semibold tracking-tight text-cream sm:text-5xl">
               {popularPicks.title}
             </h2>
           </Reveal>
           <Reveal delay={0.16}>
-            <p className="mx-auto mt-3 max-w-xl text-lg text-ink/60">{popularPicks.subtitle}</p>
+            <p className="mx-auto mt-3 max-w-xl text-lg text-cream-muted">
+              {popularPicks.subtitle}
+            </p>
           </Reveal>
         </div>
       </div>
@@ -114,6 +126,19 @@ export default function PopularPicks() {
           <div className="w-1 shrink-0" aria-hidden="true" />
         </div>
       </Reveal>
+
+      {/* view full menu link */}
+      {popularPicks.viewAllCta && (
+        <Reveal delay={0.15} className="mt-10 flex justify-center">
+          <a
+            href={popularPicks.viewAllCta.href}
+            className="group inline-flex items-center gap-2 rounded-full bg-caramel px-8 py-3.5 text-base font-semibold text-espresso shadow-btn transition-all hover:-translate-y-0.5 hover:bg-terracotta hover:text-cream"
+          >
+            {popularPicks.viewAllCta.label}
+            <ArrowRight className="h-5 w-5 transition-transform duration-300 group-hover:translate-x-1" />
+          </a>
+        </Reveal>
+      )}
     </section>
   )
 }

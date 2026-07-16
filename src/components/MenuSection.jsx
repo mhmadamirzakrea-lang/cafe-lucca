@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
+import { ShoppingCart } from 'lucide-react'
 import { businessConfig } from '../businessConfig'
 import Reveal from './Reveal'
-import { PlusIcon, ArrowRightIcon, ChevronDownIcon } from './icons'
+import { ArrowRightIcon, ChevronDownIcon } from './icons'
 
 // Clean fallback shown until a real /images/*.jpg is dropped in (or if one is
 // missing). Warm DARK coffee gradient + a simple glyph so cards never look broken.
@@ -49,7 +50,7 @@ function MenuCard({ item, currency, strip = false }) {
       }}
       whileHover={{ y: -8 }}
       transition={{ type: 'spring', stiffness: 300, damping: 22 }}
-      className={`group flex flex-col overflow-hidden rounded-[1.5rem] border border-cream/10 bg-coffee-brown shadow-card ring-1 ring-espresso/20 transition-shadow duration-300 hover:shadow-card-hover ${
+      className={`group flex flex-col overflow-hidden rounded-[1.5rem] border border-cream/10 bg-coffee-brown shadow-card transition-shadow duration-300 hover:shadow-glow ${
         strip ? 'w-[280px] shrink-0 snap-start sm:w-[300px]' : ''
       }`}
     >
@@ -79,7 +80,7 @@ function MenuCard({ item, currency, strip = false }) {
             {Number(item.price).toFixed(2)}
           </span>
         </div>
-        <p className="mt-2 flex-1 text-sm leading-relaxed text-cream/60">{item.desc}</p>
+        <p className="mt-2 flex-1 text-sm leading-relaxed text-cream-muted">{item.desc}</p>
 
         <div className="mt-4 flex justify-end">
           <button
@@ -87,7 +88,7 @@ function MenuCard({ item, currency, strip = false }) {
             aria-label={`Add ${item.name} to order`}
             className="grid h-10 w-10 place-items-center rounded-full bg-caramel text-espresso transition-all hover:scale-105 hover:bg-cream active:scale-95"
           >
-            <PlusIcon className="h-5 w-5" />
+            <ShoppingCart className="h-4.5 w-4.5" strokeWidth={1.9} />
           </button>
         </div>
       </div>
@@ -157,7 +158,7 @@ export default function MenuSection() {
             </h2>
           </Reveal>
           <Reveal delay={0.16}>
-            <p className="mx-auto mt-3 max-w-xl text-lg text-cream/70">{menuSection.subtitle}</p>
+            <p className="mx-auto mt-3 max-w-xl text-lg text-cream-muted">{menuSection.subtitle}</p>
           </Reveal>
         </div>
 

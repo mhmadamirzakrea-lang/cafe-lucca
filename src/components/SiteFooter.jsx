@@ -137,7 +137,9 @@ export default function SiteFooter() {
 
           {/* contact */}
           <div>
-            <h3 className="text-sm font-semibold uppercase tracking-wider text-cream/50">Contact</h3>
+            <h3 className="text-sm font-semibold uppercase tracking-wider text-cream/50">
+              {footer.contact.heading}
+            </h3>
             <ul className="mt-4 space-y-3 text-sm text-cream/75">
               <li>{footer.contact.address}</li>
               <li>

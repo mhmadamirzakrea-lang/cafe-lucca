@@ -1,8 +1,16 @@
-# Menu images
+# Site images
 
-Drop menu photos here and they appear automatically in the full-menu section —
-no code changes needed. Until a file exists, the card shows a clean warm
-placeholder, so the layout always works.
+Drop images here and they appear automatically — no code changes needed. Until
+a file exists, a clean placeholder is shown, so the layout always works.
+
+## Hero
+
+- `hero-cup-splash.png` — transparent-background cutout of a coffee cup with a
+  dynamic splash bursting up/out (the breaking-frame hero visual). Recommended
+  ~1200×1500px PNG with transparency. Until it exists, a bundled SVG cutout is
+  shown instead.
+
+## Menu images
 
 - **Format / names:** use the exact filenames below (they're referenced by
   `menu[].items[].img` in `src/businessConfig.js`).

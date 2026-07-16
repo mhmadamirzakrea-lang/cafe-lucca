@@ -1,4 +1,4 @@
-import { useRef } from 'react'
+import { useRef, useState } from 'react'
 import {
   motion,
   useScroll,
@@ -6,14 +6,17 @@ import {
   useMotionValue,
   useSpring,
 } from 'framer-motion'
+import { Bean, Flame, Heart, Coffee, Leaf } from 'lucide-react'
 import { businessConfig } from '../businessConfig'
+
+const iconMap = { Bean, Flame, Heart, Coffee, Leaf }
 
 // A single steam wisp — pure CSS animation (see .steam in index.css), with a
 // per-wisp delay/offset passed in.
 function Steam({ delay, x, scale = 1 }) {
   return (
     <span
-      className="steam absolute bottom-0 block h-24 w-6 rounded-full bg-white/70"
+      className="steam absolute bottom-0 block h-24 w-6 rounded-full bg-cream/60"
       style={{ left: `calc(50% + ${x}px)`, animationDelay: `${delay}s`, transform: `scale(${scale})` }}
       aria-hidden="true"
     />
@@ -23,6 +26,9 @@ function Steam({ delay, x, scale = 1 }) {
 export default function Hero() {
   const { hero, decor } = businessConfig
   const sectionRef = useRef(null)
+
+  // Try the real PNG; fall back to the bundled SVG cutout if it's missing.
+  const [cupSrc, setCupSrc] = useState(hero.cupImage)
 
   // ── Scroll-driven parallax ────────────────────────────────────────────────
   const { scrollYProgress } = useScroll({
@@ -69,14 +75,14 @@ export default function Hero() {
       onMouseMove={handleMouse}
       onMouseLeave={resetMouse}
       // overflow-visible lets the coffee splash + beans BREAK OUT of the frame
-      className="relative isolate overflow-visible pt-28 pb-20 sm:pt-32 md:pb-28"
+      className="relative isolate overflow-visible bg-espresso pt-28 pb-20 sm:pt-32 md:pb-28"
     >
-      {/* soft sunlit glow behind everything */}
+      {/* soft warm glows on the dark base */}
       <div
         className="pointer-events-none absolute inset-0 -z-10"
         style={{
           background:
-            'radial-gradient(60% 55% at 72% 30%, color-mix(in srgb, var(--color-caramel) 24%, transparent), transparent 60%), radial-gradient(50% 50% at 10% 10%, color-mix(in srgb, var(--color-cream-card) 70%, transparent), transparent 70%)',
+            'radial-gradient(55% 55% at 72% 28%, color-mix(in srgb, var(--color-caramel) 22%, transparent), transparent 62%), radial-gradient(45% 45% at 8% 12%, color-mix(in srgb, var(--color-terracotta) 15%, transparent), transparent 70%)',
         }}
         aria-hidden="true"
       />
@@ -88,7 +94,7 @@ export default function Hero() {
         aria-hidden="true"
         loading="lazy"
         style={{ y: leafLeftScrollY, x: leafLeftX, translateY: leafLeftMY }}
-        className="pointer-events-none absolute -left-16 -top-6 z-20 w-40 rotate-[18deg] opacity-90 blur-[1px] drop-shadow-xl sm:w-56 md:-left-10"
+        className="pointer-events-none absolute -left-16 -top-6 z-20 w-40 rotate-[18deg] opacity-80 blur-[1px] drop-shadow-xl sm:w-56 md:-left-10"
       />
       {/* ── Parallax leaf — top right (deeper, softer) ───────────────────── */}
       <motion.img
@@ -97,7 +103,7 @@ export default function Hero() {
         aria-hidden="true"
         loading="lazy"
         style={{ y: leafRightScrollY, x: leafRightX, translateY: leafRightMY }}
-        className="pointer-events-none absolute -right-20 top-24 z-0 w-52 -rotate-[150deg] opacity-70 blur-[2px] sm:w-72"
+        className="pointer-events-none absolute -right-20 top-24 z-0 w-52 -rotate-[150deg] opacity-60 blur-[2px] sm:w-72"
       />
 
       <div className="mx-auto grid max-w-7xl items-center gap-8 px-5 sm:px-8 md:grid-cols-2 md:gap-4">
@@ -107,19 +113,19 @@ export default function Hero() {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.1 }}
-            className="eyebrow text-terracotta"
+            className="eyebrow-script text-caramel"
           >
             {hero.eyebrow}
           </motion.p>
 
-          <h1 className="font-display mt-4 text-5xl font-semibold leading-[0.98] tracking-tight text-ink sm:text-6xl lg:text-7xl">
+          <h1 className="font-display mt-3 text-5xl font-semibold leading-[0.98] tracking-tight text-cream sm:text-6xl lg:text-7xl">
             {headlineLines.map((line, i) => (
               <motion.span
                 key={i}
                 initial={{ opacity: 0, y: 24 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.7, delay: 0.15 + i * 0.12, ease: [0.22, 1, 0.36, 1] }}
-                className="block"
+                className={`block ${i === headlineLines.length - 1 ? 'text-caramel' : ''}`}
               >
                 {line}
               </motion.span>
@@ -130,7 +136,7 @@ export default function Hero() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.4 }}
-            className="mx-auto mt-6 max-w-md text-lg leading-relaxed text-ink/70 md:mx-0"
+            className="mx-auto mt-6 max-w-md text-lg leading-relaxed text-cream-muted md:mx-0"
           >
             {hero.subhead}
           </motion.p>
@@ -149,24 +155,32 @@ export default function Hero() {
             </a>
             <a
               href={hero.secondaryCta.href}
-              className="w-full rounded-full border-2 border-ink/25 px-8 py-3.5 text-center text-base font-semibold text-ink transition-all hover:-translate-y-0.5 hover:border-ink/50 hover:bg-ink/5 sm:w-auto"
+              className="w-full rounded-full border-2 border-cream/25 px-8 py-3.5 text-center text-base font-semibold text-cream transition-all hover:-translate-y-0.5 hover:border-caramel hover:text-caramel sm:w-auto"
             >
               {hero.secondaryCta.label}
             </a>
           </motion.div>
 
-          {hero.stat && (
-            <motion.div
+          {/* trust badges */}
+          {hero.badges?.length > 0 && (
+            <motion.ul
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.7, delay: 0.75 }}
-              className="mt-8 flex items-center justify-center gap-3 md:justify-start"
+              className="mt-10 flex flex-wrap items-center justify-center gap-x-7 gap-y-4 md:justify-start"
             >
-              <span className="font-display text-2xl font-semibold text-terracotta">
-                {hero.stat.value}
-              </span>
-              <span className="text-sm text-ink/60">{hero.stat.label}</span>
-            </motion.div>
+              {hero.badges.map((badge) => {
+                const Icon = iconMap[badge.icon] || Coffee
+                return (
+                  <li key={badge.label} className="flex items-center gap-2.5">
+                    <span className="grid h-9 w-9 place-items-center rounded-full border border-caramel/50 text-caramel">
+                      <Icon className="h-4 w-4" strokeWidth={1.8} />
+                    </span>
+                    <span className="text-sm font-medium text-cream-muted">{badge.label}</span>
+                  </li>
+                )
+              })}
+            </motion.ul>
           )}
         </div>
 
@@ -179,7 +193,7 @@ export default function Hero() {
               className="absolute left-1/2 top-1/2 -z-10 h-72 w-72 -translate-x-1/2 -translate-y-1/2 rounded-full sm:h-96 sm:w-96"
               style={{
                 background:
-                  'radial-gradient(circle, color-mix(in srgb, var(--color-terracotta) 26%, transparent), color-mix(in srgb, var(--color-caramel) 14%, transparent) 45%, transparent 70%)',
+                  'radial-gradient(circle, color-mix(in srgb, var(--color-caramel) 30%, transparent), color-mix(in srgb, var(--color-terracotta) 16%, transparent) 45%, transparent 70%)',
               }}
               aria-hidden="true"
             />
@@ -194,10 +208,11 @@ export default function Hero() {
             {/* the cup: floats gently, drifts with scroll + mouse, and OVERFLOWS
                 its container upward/outward to break the hero frame */}
             <motion.img
-              src={hero.cupImage}
+              src={cupSrc}
+              onError={() => hero.cupFallback && setCupSrc(hero.cupFallback)}
               alt={hero.cupAlt}
               style={{ y: cupScrollY, x: cupMX, translateY: cupMY }}
-              className="absolute left-1/2 bottom-0 w-[132%] max-w-none -translate-x-1/2 drop-shadow-cup"
+              className="absolute left-1/2 bottom-0 w-[135%] max-w-none -translate-x-1/2 drop-shadow-cup sm:w-[152%]"
               animate={{ translateY: [0, -14, 0] }}
               transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
             />

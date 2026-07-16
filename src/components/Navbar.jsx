@@ -24,14 +24,14 @@ export default function Navbar() {
       <div
         className={`transition-all duration-300 ${
           scrolled
-            ? 'bg-latte-cream/85 shadow-nav backdrop-blur-md'
+            ? 'bg-espresso/85 shadow-nav backdrop-blur-md'
             : 'bg-transparent'
         }`}
       >
         <nav className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 sm:px-8">
           {/* Brand */}
           <a href="#home" className="flex items-center gap-2.5">
-            <span className="grid h-9 w-9 place-items-center rounded-full bg-mocha text-cream">
+            <span className="grid h-9 w-9 place-items-center rounded-full bg-caramel text-espresso">
               <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" aria-hidden="true">
                 <path
                   d="M5 9h11v4c0 3-2 5-5.5 5S5 16 5 13z"
@@ -47,7 +47,7 @@ export default function Navbar() {
                 />
               </svg>
             </span>
-            <span className="font-display text-xl font-semibold tracking-tight text-ink">
+            <span className="font-display text-xl font-semibold tracking-tight text-cream">
               {brand.name}
             </span>
           </a>
@@ -58,7 +58,7 @@ export default function Navbar() {
               <li key={link.label}>
                 <a
                   href={link.href}
-                  className="text-sm font-medium text-ink/75 transition-colors hover:text-terracotta"
+                  className="text-sm font-medium text-cream-muted transition-colors hover:text-caramel"
                 >
                   {link.label}
                 </a>
@@ -80,7 +80,7 @@ export default function Navbar() {
               onClick={() => setOpen((v) => !v)}
               aria-label="Toggle menu"
               aria-expanded={open}
-              className="grid h-10 w-10 place-items-center rounded-full text-ink md:hidden"
+              className="grid h-10 w-10 place-items-center rounded-full text-cream md:hidden"
             >
               <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
                 {open ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 8h16M4 16h16" />}
@@ -98,7 +98,7 @@ export default function Navbar() {
             animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.3 }}
-            className="overflow-hidden bg-cream-card/95 backdrop-blur-md md:hidden"
+            className="overflow-hidden bg-mocha/95 backdrop-blur-md md:hidden"
           >
             <ul className="mx-auto flex max-w-7xl flex-col gap-1 px-5 py-4">
               {nav.links.map((link) => (
@@ -106,7 +106,7 @@ export default function Navbar() {
                   <a
                     href={link.href}
                     onClick={() => setOpen(false)}
-                    className="block rounded-xl px-4 py-3 text-base font-medium text-ink/80 transition-colors hover:bg-latte-cream hover:text-terracotta"
+                    className="block rounded-xl px-4 py-3 text-base font-medium text-cream-muted transition-colors hover:bg-coffee-brown hover:text-caramel"
                   >
                     {link.label}
                   </a>

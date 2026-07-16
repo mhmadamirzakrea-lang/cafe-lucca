@@ -1,7 +1,8 @@
 # Café Lucca ☕
 
-A premium single-page café landing site — portfolio demo. Warm, sunlit,
-editorial. Built with **Vite + React + Tailwind CSS v4 + Framer Motion**.
+A premium single-page café landing site — portfolio demo. Dark, rich, and
+cozy — like sitting inside a warm café at night. Built with
+**Vite + React + Tailwind CSS v4 + Framer Motion**.
 
 ![Café Lucca](public/favicon.svg)
 
@@ -9,13 +10,18 @@ editorial. Built with **Vite + React + Tailwind CSS v4 + Framer Motion**.
 
 - **Signature hero** — a coffee cup whose splash *breaks out* of the frame,
   looping steam, glossy leaves and scattered beans on independent parallax
-  layers that respond to both scroll and mouse movement.
-- **Warm palette** — latte cream, espresso type, caramel & terracotta accents,
-  one deep-mocha contrast section, sage-green leaves. Rich, never dark or neon.
+  layers that respond to both scroll and mouse movement, plus a row of trust
+  badges.
+- **Rich espresso palette** — layered deep browns (#201009 → #2A150C → #33200F),
+  warm cream type, caramel & terracotta accents, sage-green leaves. Editable in
+  `businessConfig.palette` — one object recolors the whole site.
+- **Type pairing** — Fraunces display serif, Inter body, Dancing Script for
+  the small script eyebrow labels. All self-hosted.
 - **Sections** — Hero · About ("More Than Just Coffee") · Popular Picks
-  carousel · Features strip · Newsletter + Footer.
-- **Motion & polish** — scroll reveals, hover lift, spring physics; fully
-  responsive and mobile-first; respects `prefers-reduced-motion`.
+  carousel · full tabbed Menu (preview strip + inline expand) · Features band ·
+  Newsletter + Footer.
+- **Motion & polish** — scroll reveals, hover lift + warm glow, spring physics;
+  fully responsive and mobile-first; respects `prefers-reduced-motion`.
 - **Accessible & fast** — lazy-loaded images, alt text, keyboard-friendly
   controls, semantic landmarks.
 

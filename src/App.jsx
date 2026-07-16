@@ -27,7 +27,7 @@ export default function App() {
   return (
     // reducedMotion="user" makes every Framer animation respect the OS setting.
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen bg-latte-cream">
+      <div className="min-h-screen">
         <Navbar />
         <main>
           <Hero />
