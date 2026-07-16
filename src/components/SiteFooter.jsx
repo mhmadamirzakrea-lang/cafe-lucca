@@ -69,6 +69,7 @@ export default function SiteFooter() {
         alt=""
         aria-hidden="true"
         loading="lazy"
+        onError={(e) => (e.currentTarget.style.display = 'none')}
         className="pointer-events-none absolute -left-16 -top-10 w-56 opacity-25 blur-[1px]"
       />
       <img
@@ -76,6 +77,7 @@ export default function SiteFooter() {
         alt=""
         aria-hidden="true"
         loading="lazy"
+        onError={(e) => (e.currentTarget.style.display = 'none')}
         className="pointer-events-none absolute -bottom-12 -right-16 w-64 rotate-180 opacity-20 blur-[1px]"
       />
 

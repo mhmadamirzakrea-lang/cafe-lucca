@@ -5,35 +5,18 @@ import { businessConfig } from '../businessConfig'
 import Reveal from './Reveal'
 import { ArrowRightIcon, ChevronDownIcon } from './icons'
 
-// Clean fallback shown until a real /images/*.jpg is dropped in (or if one is
-// missing). Warm DARK coffee gradient + a simple glyph so cards never look broken.
+// Clean NEUTRAL fallback shown until a real /images/*.jpg is dropped in (or if
+// one is missing): a soft dark coffee-tone gradient, nothing drawn.
 function MenuPlaceholder() {
   return (
     <div
-      className="absolute inset-0 grid place-items-center"
+      className="absolute inset-0"
       style={{
         background:
           'radial-gradient(120% 100% at 30% 20%, var(--color-coffee-brown) 0%, var(--color-mocha) 55%, var(--color-espresso) 100%)',
       }}
       aria-hidden="true"
-    >
-      <svg viewBox="0 0 64 64" className="h-14 w-14 text-caramel/50" fill="none">
-        <path
-          d="M14 24h30v10c0 8-5 13-15 13S14 42 14 34z"
-          stroke="currentColor"
-          strokeWidth="2.4"
-          strokeLinejoin="round"
-        />
-        <path
-          d="M44 27c8-1.6 11 5 6.5 9.5-2.6 2.6-6 2.6-8.5 1"
-          stroke="currentColor"
-          strokeWidth="2.4"
-          strokeLinecap="round"
-        />
-        <path d="M24 9c-2.5 3.5 2.5 5.5 0 9" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" opacity="0.7" />
-        <path d="M33 7c-2.5 3.5 2.5 5.5 0 9" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" opacity="0.7" />
-      </svg>
-    </div>
+    />
   )
 }
 
@@ -54,9 +37,9 @@ function MenuCard({ item, currency, strip = false }) {
         strip ? 'w-[280px] shrink-0 snap-start sm:w-[300px]' : ''
       }`}
     >
-      {/* image (placeholder sits underneath and shows through until the real
-          photo loads, or if it's missing) */}
-      <div className="relative aspect-[4/3] overflow-hidden bg-espresso/40">
+      {/* image (neutral placeholder sits underneath and shows through until
+          the real photo loads, or if it's missing) */}
+      <div className="relative aspect-[4/3] overflow-hidden">
         <MenuPlaceholder />
         {!broken && (
           <img
@@ -67,6 +50,11 @@ function MenuCard({ item, currency, strip = false }) {
             className="relative z-10 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
           />
         )}
+        {/* bottom blend into the card so text below stays readable */}
+        <div
+          className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-1/3 bg-gradient-to-t from-coffee-brown/80 to-transparent"
+          aria-hidden="true"
+        />
       </div>
 
       {/* body */}
@@ -143,7 +131,8 @@ export default function MenuSection() {
         alt=""
         aria-hidden="true"
         loading="lazy"
-        className="pointer-events-none absolute -right-16 top-8 w-44 -rotate-[160deg] opacity-25 blur-[2px] sm:w-56"
+        onError={(e) => (e.currentTarget.style.display = 'none')}
+        className="pointer-events-none absolute -right-20 top-8 z-0 w-56 -rotate-[25deg] opacity-25 blur-[2.5px] sm:w-72"
       />
 
       <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8">

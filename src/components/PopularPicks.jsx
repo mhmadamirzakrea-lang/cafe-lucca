@@ -1,5 +1,5 @@
 import { useRef } from 'react'
-import { motion } from 'framer-motion'
+import { motion, useScroll, useTransform } from 'framer-motion'
 import { ShoppingCart, ArrowRight } from 'lucide-react'
 import { businessConfig } from '../businessConfig'
 import Reveal from './Reveal'
@@ -12,10 +12,11 @@ function ProductCard({ product, currency }) {
       transition={{ type: 'spring', stiffness: 300, damping: 22 }}
       className="group relative flex w-[276px] shrink-0 snap-start flex-col overflow-hidden rounded-[1.5rem] border border-cream/10 bg-coffee-brown shadow-card transition-shadow duration-300 hover:shadow-glow sm:w-[300px]"
     >
-      {/* image area on top */}
-      <div className="relative aspect-[4/3] overflow-hidden bg-espresso/50">
+      {/* image area on top — neutral dark panel behind; real photo blends into
+          the card via a bottom gradient */}
+      <div className="relative aspect-[4/3] overflow-hidden bg-gradient-to-br from-coffee-brown to-espresso">
         {product.badge && (
-          <span className="absolute left-4 top-4 z-10 rounded-full bg-caramel px-3 py-1 text-xs font-semibold text-espresso shadow-sm">
+          <span className="absolute left-4 top-4 z-20 rounded-full bg-caramel px-3 py-1 text-xs font-semibold text-espresso shadow-sm">
             {product.badge}
           </span>
         )}
@@ -23,7 +24,12 @@ function ProductCard({ product, currency }) {
           src={product.image}
           alt={product.name}
           loading="lazy"
+          onError={(e) => (e.currentTarget.style.display = 'none')}
           className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+        />
+        <div
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-coffee-brown/80 to-transparent"
+          aria-hidden="true"
         />
       </div>
 
@@ -72,6 +78,16 @@ function ArrowButton({ dir, onClick }) {
 export default function PopularPicks() {
   const { popularPicks, currency, decor } = businessConfig
   const trackRef = useRef(null)
+  const sectionRef = useRef(null)
+
+  // gentle scroll parallax for the background foliage
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ['start end', 'end start'],
+  })
+  const leafY1 = useTransform(scrollYProgress, [0, 1], [50, -50])
+  const leafY2 = useTransform(scrollYProgress, [0, 1], [20, -80])
+  const beansY = useTransform(scrollYProgress, [0, 1], [30, -30])
 
   const scrollBy = (dir) => {
     const el = trackRef.current
@@ -81,17 +97,41 @@ export default function PopularPicks() {
   }
 
   return (
-    <section id="picks" className="relative overflow-hidden bg-espresso py-24 sm:py-32">
-      {/* beans subtly scattered at the section edge */}
-      <img
+    <section
+      id="picks"
+      ref={sectionRef}
+      className="relative overflow-hidden bg-espresso py-24 sm:py-32"
+    >
+      {/* leaves + beans layered BEHIND the content, framing the corners */}
+      <motion.img
+        src={decor.leaf}
+        alt=""
+        aria-hidden="true"
+        loading="lazy"
+        onError={(e) => (e.currentTarget.style.display = 'none')}
+        style={{ y: leafY1 }}
+        className="pointer-events-none absolute -left-28 -top-12 z-0 w-72 rotate-[145deg] opacity-30 blur-[2px] sm:w-96"
+      />
+      <motion.img
+        src={decor.leaf}
+        alt=""
+        aria-hidden="true"
+        loading="lazy"
+        onError={(e) => (e.currentTarget.style.display = 'none')}
+        style={{ y: leafY2 }}
+        className="pointer-events-none absolute -bottom-16 -right-28 z-0 hidden w-80 -rotate-[20deg] opacity-25 blur-[3.5px] md:block"
+      />
+      <motion.img
         src={decor.beans}
         alt=""
         aria-hidden="true"
         loading="lazy"
-        className="pointer-events-none absolute -left-20 top-10 w-52 opacity-20 blur-[1px]"
+        onError={(e) => (e.currentTarget.style.display = 'none')}
+        style={{ y: beansY }}
+        className="pointer-events-none absolute -left-16 bottom-8 z-0 w-48 opacity-20 blur-[1px]"
       />
 
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+      <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8">
         {/* header */}
         <div className="text-center">
           <Reveal>
@@ -111,7 +151,7 @@ export default function PopularPicks() {
       </div>
 
       {/* carousel with round side arrows */}
-      <Reveal delay={0.1} amount={0.05} className="relative mt-12">
+      <Reveal delay={0.1} amount={0.05} className="relative z-10 mt-12">
         <ArrowButton dir={-1} onClick={() => scrollBy(-1)} />
         <ArrowButton dir={1} onClick={() => scrollBy(1)} />
 
@@ -129,7 +169,7 @@ export default function PopularPicks() {
 
       {/* view full menu link */}
       {popularPicks.viewAllCta && (
-        <Reveal delay={0.15} className="mt-10 flex justify-center">
+        <Reveal delay={0.15} className="relative z-10 mt-10 flex justify-center">
           <a
             href={popularPicks.viewAllCta.href}
             className="group inline-flex items-center gap-2 rounded-full bg-caramel px-8 py-3.5 text-base font-semibold text-espresso shadow-btn transition-all hover:-translate-y-0.5 hover:bg-terracotta hover:text-cream"

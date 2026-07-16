@@ -1,59 +1,53 @@
 # Site images
 
-Drop images here and they appear automatically — no code changes needed. Until
-a file exists, a clean placeholder is shown, so the layout always works.
+All site imagery lives here, referenced by `/images/...` paths in
+`src/businessConfig.js`. If a file is missing, components show a clean neutral
+placeholder (or hide decorative art) — the layout never breaks.
 
-## Hero
+## Cutouts (transparent PNGs, layered over the dark background)
 
-- `hero-cup-splash.png` — transparent-background cutout of a coffee cup with a
-  dynamic splash bursting up/out (the breaking-frame hero visual). Recommended
-  ~1200×1500px PNG with transparency. Until it exists, a bundled SVG cutout is
-  shown instead.
+- `hero-cup-splash.png` — the breaking-frame hero cup + splash
+- `leaf.png` — glossy coffee leaf (background foliage accents)
+- `coffee-beans.png` — bean pile (section-edge accents)
 
-## Menu images
+> These were converted from white-background studio shots to true transparent
+> cutouts with `node scripts/make-cutouts.mjs` (re-run it if you replace them
+> with new white-background shots; it's idempotent).
 
-- **Format / names:** use the exact filenames below (they're referenced by
-  `menu[].items[].img` in `src/businessConfig.js`).
-- **Recommended:** ~800×600px (4:3), JPG, compressed (~100–200 KB each).
-- Files in `public/` are served from the site root, so `public/images/foo.jpg`
-  is referenced as `/images/foo.jpg`.
+## About collage
 
-## Expected files
+- `about-main.jpg` — large frame
+- `about-top.jpg` — small top frame
+- `about-beans.jpg` — beans frame
 
-### Espresso Based
-- `menu-espresso.jpg`
-- `menu-americano.jpg`
-- `menu-latte.jpg`
-- `menu-cappuccino.jpg`
-- `menu-flat-white.jpg`
-- `menu-mocha.jpg`
-- `menu-macchiato.jpg`
+## Popular Picks (carousel)
 
-### Milk Based
-- `menu-caffe-latte.jpg`
-- `menu-dirty-chai.jpg`
-- `menu-matcha-latte.jpg`
-- `menu-golden-latte.jpg`
-- `menu-hot-chocolate.jpg`
-- `menu-white-mocha.jpg`
+- `menu-honey-oat-latte.jpg`
+- `menu-velvet-mocha.jpg`
+- `menu-sunlit-cold-brew.jpg`
+- `menu-classic-flat-white.jpg`
+- `menu-caramel-cortado.jpg`
 
-### Iced
-- `menu-iced-americano.jpg`
-- `menu-iced-latte.jpg`
-- `menu-iced-mocha.jpg`
-- `menu-cold-brew.jpg`
-- `menu-nitro-cold-brew.jpg`
-- `menu-iced-caramel-macchiato.jpg`
-- `menu-iced-spanish-latte.jpg`
+## Full menu (`menu-<slug>.jpg`, ~800×600 4:3 JPG recommended)
 
-### Brewed
-- `menu-drip.jpg`
-- `menu-pour-over.jpg`
-- `menu-french-press.jpg`
-- `menu-aeropress.jpg`
+### Espresso Based (all present ✓)
+`menu-espresso.jpg` · `menu-americano.jpg` · `menu-latte.jpg` ·
+`menu-cappuccino.jpg` · `menu-flat-white.jpg` · `menu-mocha.jpg` ·
+`menu-macchiato.jpg`
 
-### Specialty
-- `menu-affogato.jpg`
-- `menu-irish-coffee.jpg`
-- `menu-vietnamese.jpg`
-- `menu-cloud-coffee.jpg`
+### Milk Based (placeholders until added)
+`menu-caffe-latte.jpg` · `menu-dirty-chai.jpg` · `menu-matcha-latte.jpg` ·
+`menu-golden-latte.jpg` · `menu-hot-chocolate.jpg` · `menu-white-mocha.jpg`
+
+### Iced (placeholders until added)
+`menu-iced-americano.jpg` · `menu-iced-latte.jpg` · `menu-iced-mocha.jpg` ·
+`menu-cold-brew.jpg` · `menu-nitro-cold-brew.jpg` ·
+`menu-iced-caramel-macchiato.jpg` · `menu-iced-spanish-latte.jpg`
+
+### Brewed (placeholders until added)
+`menu-drip.jpg` · `menu-pour-over.jpg` · `menu-french-press.jpg` ·
+`menu-aeropress.jpg`
+
+### Specialty (placeholders until added)
+`menu-affogato.jpg` · `menu-irish-coffee.jpg` · `menu-vietnamese.jpg` ·
+`menu-cloud-coffee.jpg`

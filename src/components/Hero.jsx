@@ -27,8 +27,9 @@ export default function Hero() {
   const { hero, decor } = businessConfig
   const sectionRef = useRef(null)
 
-  // Try the real PNG; fall back to the bundled SVG cutout if it's missing.
-  const [cupSrc, setCupSrc] = useState(hero.cupImage)
+  // If the cup PNG is missing, hide it cleanly (halo + steam still frame the
+  // space) — nothing is drawn in code.
+  const [cupHidden, setCupHidden] = useState(false)
 
   // ── Scroll-driven parallax ────────────────────────────────────────────────
   const { scrollYProgress } = useScroll({
@@ -87,23 +88,35 @@ export default function Hero() {
         aria-hidden="true"
       />
 
-      {/* ── Parallax leaf — top left ─────────────────────────────────────── */}
+      {/* ── Parallax leaves — BEHIND the content, softly framing the corners.
+           Varied rotation/size/blur per layer for organic depth. ─────────── */}
       <motion.img
         src={decor.leaf}
         alt=""
         aria-hidden="true"
         loading="lazy"
+        onError={(e) => (e.currentTarget.style.display = 'none')}
         style={{ y: leafLeftScrollY, x: leafLeftX, translateY: leafLeftMY }}
-        className="pointer-events-none absolute -left-16 -top-6 z-20 w-40 rotate-[18deg] opacity-80 blur-[1px] drop-shadow-xl sm:w-56 md:-left-10"
+        className="pointer-events-none absolute -left-24 -top-10 z-0 w-56 rotate-[125deg] opacity-40 blur-[1.5px] sm:w-72 md:-left-16"
       />
-      {/* ── Parallax leaf — top right (deeper, softer) ───────────────────── */}
       <motion.img
         src={decor.leaf}
         alt=""
         aria-hidden="true"
         loading="lazy"
+        onError={(e) => (e.currentTarget.style.display = 'none')}
         style={{ y: leafRightScrollY, x: leafRightX, translateY: leafRightMY }}
-        className="pointer-events-none absolute -right-20 top-24 z-0 w-52 -rotate-[150deg] opacity-60 blur-[2px] sm:w-72"
+        className="pointer-events-none absolute -right-28 top-16 z-0 w-64 -rotate-[35deg] opacity-30 blur-[3px] sm:w-96"
+      />
+      {/* far-back leaf, bottom left — largest, most blurred */}
+      <motion.img
+        src={decor.leaf}
+        alt=""
+        aria-hidden="true"
+        loading="lazy"
+        onError={(e) => (e.currentTarget.style.display = 'none')}
+        style={{ y: leafLeftScrollY }}
+        className="pointer-events-none absolute -bottom-16 -left-32 z-0 hidden w-96 rotate-[15deg] opacity-25 blur-[4px] md:block"
       />
 
       <div className="mx-auto grid max-w-7xl items-center gap-8 px-5 sm:px-8 md:grid-cols-2 md:gap-4">
@@ -207,15 +220,17 @@ export default function Hero() {
 
             {/* the cup: floats gently, drifts with scroll + mouse, and OVERFLOWS
                 its container upward/outward to break the hero frame */}
-            <motion.img
-              src={cupSrc}
-              onError={() => hero.cupFallback && setCupSrc(hero.cupFallback)}
-              alt={hero.cupAlt}
-              style={{ y: cupScrollY, x: cupMX, translateY: cupMY }}
-              className="absolute left-1/2 bottom-0 w-[135%] max-w-none -translate-x-1/2 drop-shadow-cup sm:w-[152%]"
-              animate={{ translateY: [0, -14, 0] }}
-              transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
-            />
+            {!cupHidden && (
+              <motion.img
+                src={hero.cupImage}
+                onError={() => setCupHidden(true)}
+                alt={hero.cupAlt}
+                style={{ y: cupScrollY, x: cupMX, translateY: cupMY }}
+                className="absolute left-1/2 bottom-0 w-[135%] max-w-none -translate-x-1/2 drop-shadow-cup sm:w-[152%]"
+                animate={{ translateY: [0, -14, 0] }}
+                transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
+              />
+            )}
           </div>
         </div>
       </div>
@@ -226,8 +241,9 @@ export default function Hero() {
         alt=""
         aria-hidden="true"
         loading="lazy"
+        onError={(e) => (e.currentTarget.style.display = 'none')}
         style={{ y: beansScrollY }}
-        className="pointer-events-none absolute -bottom-10 left-1/2 z-20 w-[340px] -translate-x-1/2 opacity-95 drop-shadow-xl sm:w-[520px] md:left-[38%]"
+        className="pointer-events-none absolute -bottom-12 left-1/2 z-20 w-[260px] -translate-x-1/2 opacity-85 drop-shadow-xl sm:w-[380px] md:left-[38%]"
       />
     </section>
   )

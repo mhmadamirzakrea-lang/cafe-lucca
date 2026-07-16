@@ -4,26 +4,10 @@
 //  Swap the brand name, copy, prices, links, and image paths here and the whole
 //  site updates. No need to touch component code.
 //
-//  IMAGES: the layout ships with lightweight SVG placeholders so it works out of
-//  the box. To use your own transparent PNG cutouts, drop them in /src/assets
-//  (or /public) and point the path at them below — e.g. '/src/assets/cup.png'
-//  imported, or '/hero-cup.png' from /public.
+//  IMAGES: all imagery lives in /public/images and is referenced by
+//  root-absolute path (e.g. '/images/hero-cup-splash.png'). If a file is
+//  missing, components fall back to a clean neutral placeholder.
 // ────────────────────────────────────────────────────────────────────────────
-
-// Asset imports — Vite resolves & fingerprints these. Replace the .svg files in
-// src/assets with your real transparent PNGs (keep the same variable names) or
-// change the import paths here.
-import heroCup from './assets/hero-cup.svg' // ⇐ EDIT  (transparent cup + splash cutout, the star of the hero)
-import leaf from './assets/leaf.svg' // ⇐ EDIT  (glossy coffee leaf)
-import beanCluster from './assets/beans.svg' // ⇐ EDIT  (scattered coffee beans cluster)
-import collage1 from './assets/collage-1.svg' // ⇐ EDIT  (about-section photo #1)
-import collage2 from './assets/collage-2.svg' // ⇐ EDIT  (about-section photo #2)
-import collage3 from './assets/collage-3.svg' // ⇐ EDIT  (about-section photo #3)
-import drinkLatte from './assets/drink-latte.svg' // ⇐ EDIT
-import drinkMocha from './assets/drink-mocha.svg' // ⇐ EDIT
-import drinkColdBrew from './assets/drink-coldbrew.svg' // ⇐ EDIT
-import drinkFlatWhite from './assets/drink-flatwhite.svg' // ⇐ EDIT
-import drinkCortado from './assets/drink-cortado.svg' // ⇐ EDIT
 
 export const businessConfig = {
   // ── Brand ────────────────────────────────────────────────────────────────
@@ -75,10 +59,8 @@ export const businessConfig = {
       'Sun-drenched mornings, single-origin beans, and that first unhurried sip. Café Lucca is where the city slows down.', // ⇐ EDIT
     primaryCta: { label: 'Explore the Menu', href: '#menu' }, // ⇐ EDIT
     secondaryCta: { label: 'Our Story', href: '#about' }, // ⇐ EDIT
-    // Real breaking-frame cup: drop a transparent PNG at the path below.
-    // Until it exists, the bundled SVG cutout (cupFallback) is shown.
+    // Breaking-frame cup: transparent PNG cutout (hidden gracefully if missing).
     cupImage: '/images/hero-cup-splash.png', // ⇐ EDIT
-    cupFallback: heroCup, // ⇐ EDIT  (placeholder shown if the PNG is missing)
     cupAlt: 'A cup of Café Lucca coffee with a dynamic splash bursting out', // ⇐ EDIT
     // Row of small trust badges (lucide icon names + labels).
     badges: [
@@ -103,12 +85,11 @@ export const businessConfig = {
       { icon: 'Heart', text: 'A slow, sunlit room that welcomes you to stay' }, // ⇐ EDIT
     ],
     cta: { label: 'Learn More', href: '#menu' }, // ⇐ EDIT
-    // (Optional) photo collage — not used by the current About design, kept
-    // here in case you want to reintroduce imagery later.
+    // Photo collage: [0] = large frame, [1] = small top frame, [2] = beans frame.
     collage: [
-      { src: collage1, alt: 'Barista pouring latte art' }, // ⇐ EDIT
-      { src: collage2, alt: 'Warm café interior in morning light' }, // ⇐ EDIT
-      { src: collage3, alt: 'Fresh roasted coffee beans' }, // ⇐ EDIT
+      { src: '/images/about-main.jpg', alt: 'Inside Café Lucca — warm light over the espresso bar' }, // ⇐ EDIT
+      { src: '/images/about-top.jpg', alt: 'A barista finishing a pour at Café Lucca' }, // ⇐ EDIT
+      { src: '/images/about-beans.jpg', alt: 'Freshly roasted coffee beans' }, // ⇐ EDIT
     ],
   },
 
@@ -124,35 +105,35 @@ export const businessConfig = {
         name: 'Honey Oat Latte', // ⇐ EDIT
         desc: 'Double shot, steamed oat milk, a thread of raw honey.', // ⇐ EDIT
         price: '5.40', // ⇐ EDIT
-        image: drinkLatte, // ⇐ EDIT
+        image: '/images/menu-honey-oat-latte.jpg', // ⇐ EDIT
         badge: 'Bestseller', // ⇐ EDIT  (leave '' for none)
       },
       {
         name: 'Velvet Mocha', // ⇐ EDIT
         desc: 'Dark cocoa, espresso, and a soft cloud of foam.', // ⇐ EDIT
         price: '5.90', // ⇐ EDIT
-        image: drinkMocha, // ⇐ EDIT
+        image: '/images/menu-velvet-mocha.jpg', // ⇐ EDIT
         badge: '', // ⇐ EDIT
       },
       {
         name: 'Sunlit Cold Brew', // ⇐ EDIT
         desc: 'Steeped 18 hours, bright, smooth, low-acid.', // ⇐ EDIT
         price: '4.80', // ⇐ EDIT
-        image: drinkColdBrew, // ⇐ EDIT
+        image: '/images/menu-sunlit-cold-brew.jpg', // ⇐ EDIT
         badge: 'New', // ⇐ EDIT
       },
       {
         name: 'Classic Flat White', // ⇐ EDIT
         desc: 'Ristretto shots, silky microfoam, no fuss.', // ⇐ EDIT
         price: '4.60', // ⇐ EDIT
-        image: drinkFlatWhite, // ⇐ EDIT
+        image: '/images/menu-classic-flat-white.jpg', // ⇐ EDIT
         badge: '', // ⇐ EDIT
       },
       {
         name: 'Caramel Cortado', // ⇐ EDIT
         desc: 'Equal parts espresso and milk, house caramel.', // ⇐ EDIT
         price: '4.90', // ⇐ EDIT
-        image: drinkCortado, // ⇐ EDIT
+        image: '/images/menu-caramel-cortado.jpg', // ⇐ EDIT
         badge: '', // ⇐ EDIT
       },
     ],
@@ -289,10 +270,10 @@ export const businessConfig = {
   },
 
   // ── Decorative assets (parallax leaves & beans) ──────────────────────────
-  // Shared cutouts reused across sections for framing accents.
+  // Transparent PNG cutouts layered BEHIND content for framing accents.
   decor: {
-    leaf, // ⇐ EDIT
-    beans: beanCluster, // ⇐ EDIT
+    leaf: '/images/leaf.png', // ⇐ EDIT
+    beans: '/images/coffee-beans.png', // ⇐ EDIT
   },
 }
 

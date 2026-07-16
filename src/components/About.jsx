@@ -6,6 +6,31 @@ import Reveal from './Reveal'
 
 const iconMap = { Leaf, Flame, Coffee, Heart }
 
+// Rounded collage frame: real photo with a soft dark gradient so it blends
+// into the dark section. Falls back to a clean neutral dark panel if missing.
+function CollageFrame({ image, className = '', delay = 0 }) {
+  return (
+    <Reveal
+      y={40}
+      delay={delay}
+      className={`relative overflow-hidden rounded-[2rem] bg-coffee-brown shadow-card ring-1 ring-cream/10 ${className}`}
+    >
+      <img
+        src={image.src}
+        alt={image.alt}
+        loading="lazy"
+        onError={(e) => (e.currentTarget.style.display = 'none')}
+        className="h-full w-full object-cover"
+      />
+      {/* vignette: blends the photo into the espresso background */}
+      <div
+        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-espresso/50 via-transparent to-espresso/15"
+        aria-hidden="true"
+      />
+    </Reveal>
+  )
+}
+
 function AccentTitle({ title, accentWord }) {
   if (!accentWord || !title.includes(accentWord)) return <>{title}</>
   const [before, after] = title.split(accentWord)
@@ -39,49 +64,18 @@ export default function About() {
         alt=""
         aria-hidden="true"
         loading="lazy"
+        onError={(e) => (e.currentTarget.style.display = 'none')}
         style={{ y: leafY }}
-        className="pointer-events-none absolute -right-24 top-16 z-0 w-64 rotate-[150deg] opacity-30 blur-[2px] sm:w-80"
+        className="pointer-events-none absolute -right-28 top-16 z-0 w-72 rotate-[160deg] opacity-35 blur-[2px] sm:w-96"
       />
 
       <div className="relative z-10 mx-auto grid max-w-7xl items-center gap-14 px-5 sm:px-8 md:grid-cols-2 md:gap-16">
         {/* ── Left: image collage ───────────────────────────────────────── */}
         <div className="relative">
           <div className="grid h-[440px] grid-cols-5 grid-rows-6 gap-4 sm:h-[520px]">
-            <Reveal
-              y={40}
-              className="col-span-3 row-span-6 overflow-hidden rounded-[2rem] shadow-card ring-1 ring-cream/10"
-            >
-              <img
-                src={about.collage[0].src}
-                alt={about.collage[0].alt}
-                loading="lazy"
-                className="h-full w-full object-cover"
-              />
-            </Reveal>
-            <Reveal
-              y={40}
-              delay={0.12}
-              className="col-span-2 row-span-3 overflow-hidden rounded-[2rem] shadow-card ring-1 ring-cream/10"
-            >
-              <img
-                src={about.collage[1].src}
-                alt={about.collage[1].alt}
-                loading="lazy"
-                className="h-full w-full object-cover"
-              />
-            </Reveal>
-            <Reveal
-              y={40}
-              delay={0.24}
-              className="col-span-2 row-span-3 overflow-hidden rounded-[2rem] shadow-card ring-1 ring-cream/10"
-            >
-              <img
-                src={about.collage[2].src}
-                alt={about.collage[2].alt}
-                loading="lazy"
-                className="h-full w-full object-cover"
-              />
-            </Reveal>
+            <CollageFrame image={about.collage[0]} className="col-span-3 row-span-6" />
+            <CollageFrame image={about.collage[1]} className="col-span-2 row-span-3" delay={0.12} />
+            <CollageFrame image={about.collage[2]} className="col-span-2 row-span-3" delay={0.24} />
           </div>
 
           {/* floating "years" badge */}
