@@ -38,8 +38,6 @@ export default function Hero() {
   })
   const leafLeftScrollY = useTransform(scrollYProgress, [0, 1], [0, -70])
   const leafRightScrollY = useTransform(scrollYProgress, [0, 1], [0, -110])
-  const beansScrollY = useTransform(scrollYProgress, [0, 1], [0, 90])
-  const cupScrollY = useTransform(scrollYProgress, [0, 1], [0, 60])
 
   // ── Mouse-driven parallax (subtle) ────────────────────────────────────────
   const mx = useMotionValue(0)
@@ -60,12 +58,11 @@ export default function Hero() {
   }
 
   // Depth factors: leaves shift opposite directions for a layered feel.
+  // (The cup itself stays perfectly still.)
   const leafLeftX = useTransform(smx, (v) => v * -34)
   const leafLeftMY = useTransform(smy, (v) => v * -22)
   const leafRightX = useTransform(smx, (v) => v * 44)
   const leafRightMY = useTransform(smy, (v) => v * 28)
-  const cupMX = useTransform(smx, (v) => v * 18)
-  const cupMY = useTransform(smy, (v) => v * 14)
 
   const headlineLines = hero.headline.split('\n')
 
@@ -75,15 +72,17 @@ export default function Hero() {
       ref={sectionRef}
       onMouseMove={handleMouse}
       onMouseLeave={resetMouse}
-      // overflow-visible lets the coffee splash + beans BREAK OUT of the frame
-      className="relative isolate overflow-visible bg-espresso pt-28 pb-20 sm:pt-32 md:pb-28"
+      // overflow-visible lets the coffee splash BREAK OUT of the frame.
+      // Background flows espresso -> mocha so header, hero, and the About
+      // section below read as ONE continuous warm-dark surface.
+      className="relative isolate overflow-visible bg-gradient-to-b from-espresso to-mocha pt-28 pb-20 sm:pt-32 md:pb-28"
     >
-      {/* soft warm glows on the dark base */}
+      {/* single faint caramel ambience — same hue family as the rest of the page */}
       <div
         className="pointer-events-none absolute inset-0 -z-10"
         style={{
           background:
-            'radial-gradient(55% 55% at 72% 28%, color-mix(in srgb, var(--color-caramel) 22%, transparent), transparent 62%), radial-gradient(45% 45% at 8% 12%, color-mix(in srgb, var(--color-terracotta) 15%, transparent), transparent 70%)',
+            'radial-gradient(55% 50% at 70% 32%, color-mix(in srgb, var(--color-caramel) 12%, transparent), transparent 65%)',
         }}
         aria-hidden="true"
       />
@@ -201,12 +200,13 @@ export default function Hero() {
         <div className="relative z-10 flex justify-center md:justify-end">
           {/* container is intentionally short; the cup image scales beyond it */}
           <div className="relative h-[360px] w-[300px] sm:h-[440px] sm:w-[380px] md:h-[480px]">
-            {/* warm halo plate behind the cup */}
+            {/* warm ambient light behind the cup — soft caramel radial that
+                seats the cutout IN the scene (same hue family as the page) */}
             <div
-              className="absolute left-1/2 top-1/2 -z-10 h-72 w-72 -translate-x-1/2 -translate-y-1/2 rounded-full sm:h-96 sm:w-96"
+              className="absolute left-1/2 top-1/2 -z-10 h-80 w-80 -translate-x-1/2 -translate-y-1/2 rounded-full blur-2xl sm:h-[26rem] sm:w-[26rem]"
               style={{
                 background:
-                  'radial-gradient(circle, color-mix(in srgb, var(--color-caramel) 30%, transparent), color-mix(in srgb, var(--color-terracotta) 16%, transparent) 45%, transparent 70%)',
+                  'radial-gradient(circle, color-mix(in srgb, var(--color-caramel) 26%, transparent), color-mix(in srgb, var(--color-caramel) 10%, transparent) 50%, transparent 72%)',
               }}
               aria-hidden="true"
             />
@@ -218,33 +218,29 @@ export default function Hero() {
               <Steam delay={2.6} x={26} scale={0.85} />
             </div>
 
-            {/* the cup: floats gently, drifts with scroll + mouse, and OVERFLOWS
-                its container upward/outward to break the hero frame */}
+            {/* the cup: FULLY STATIC (no float/parallax). It still OVERFLOWS
+                its container upward/outward to break the hero frame; a
+                feathered mask melts its lower/outer edges into the dark bg,
+                and a slight brightness pull-down softens the white rim. */}
             {!cupHidden && (
-              <motion.img
+              <img
                 src={hero.cupImage}
                 onError={() => setCupHidden(true)}
                 alt={hero.cupAlt}
-                style={{ y: cupScrollY, x: cupMX, translateY: cupMY }}
-                className="absolute left-1/2 bottom-0 w-[135%] max-w-none -translate-x-1/2 drop-shadow-cup sm:w-[152%]"
-                animate={{ translateY: [0, -14, 0] }}
-                transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
+                className="absolute left-1/2 bottom-0 w-[135%] max-w-none -translate-x-1/2 drop-shadow-cup brightness-95 sm:w-[152%]"
+                style={{
+                  WebkitMaskImage:
+                    'linear-gradient(to bottom, black 0%, black 74%, transparent 98%), linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%)',
+                  WebkitMaskComposite: 'source-in',
+                  maskImage:
+                    'linear-gradient(to bottom, black 0%, black 74%, transparent 98%), linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%)',
+                  maskComposite: 'intersect',
+                }}
               />
             )}
           </div>
         </div>
       </div>
-
-      {/* ── Scattered beans breaking the bottom divider ──────────────────── */}
-      <motion.img
-        src={decor.beans}
-        alt=""
-        aria-hidden="true"
-        loading="lazy"
-        onError={(e) => (e.currentTarget.style.display = 'none')}
-        style={{ y: beansScrollY }}
-        className="pointer-events-none absolute -bottom-12 left-1/2 z-20 w-[260px] -translate-x-1/2 opacity-85 drop-shadow-xl sm:w-[380px] md:left-[38%]"
-      />
     </section>
   )
 }

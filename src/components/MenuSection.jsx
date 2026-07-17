@@ -1,28 +1,12 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { ShoppingCart } from 'lucide-react'
 import { businessConfig } from '../businessConfig'
 import Reveal from './Reveal'
-import { ArrowRightIcon, ChevronDownIcon } from './icons'
+import DrinkPlaceholder from './DrinkPlaceholder'
+import { ChevronDownIcon } from './icons'
 
-// Clean NEUTRAL fallback shown until a real /images/*.jpg is dropped in (or if
-// one is missing): a soft dark coffee-tone gradient, nothing drawn.
-function MenuPlaceholder() {
-  return (
-    <div
-      className="absolute inset-0"
-      style={{
-        background:
-          'radial-gradient(120% 100% at 30% 20%, var(--color-coffee-brown) 0%, var(--color-mocha) 55%, var(--color-espresso) 100%)',
-      }}
-      aria-hidden="true"
-    />
-  )
-}
-
-// `strip` = true gives the card a fixed min-width + scroll-snap alignment for the
-// horizontal preview row. In grid mode the card fills its grid cell.
-function MenuCard({ item, currency, strip = false }) {
+function MenuCard({ item, currency }) {
   const [broken, setBroken] = useState(false)
 
   return (
@@ -33,14 +17,12 @@ function MenuCard({ item, currency, strip = false }) {
       }}
       whileHover={{ y: -8 }}
       transition={{ type: 'spring', stiffness: 300, damping: 22 }}
-      className={`group flex flex-col overflow-hidden rounded-[1.5rem] border border-cream/10 bg-coffee-brown shadow-card transition-shadow duration-300 hover:shadow-glow ${
-        strip ? 'w-[280px] shrink-0 snap-start sm:w-[300px]' : ''
-      }`}
+      className="group flex flex-col overflow-hidden rounded-[1.5rem] border border-cream/10 bg-coffee-brown shadow-card transition-shadow duration-300 hover:shadow-glow"
     >
-      {/* image (neutral placeholder sits underneath and shows through until
-          the real photo loads, or if it's missing) */}
+      {/* image — the universal placeholder sits underneath; the real photo
+          covers it when present, and hides itself if the file is missing */}
       <div className="relative aspect-[4/3] overflow-hidden">
-        <MenuPlaceholder />
+        <DrinkPlaceholder name={item.name} />
         {!broken && (
           <img
             src={item.img}
@@ -51,10 +33,12 @@ function MenuCard({ item, currency, strip = false }) {
           />
         )}
         {/* bottom blend into the card so text below stays readable */}
-        <div
-          className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-1/3 bg-gradient-to-t from-coffee-brown/80 to-transparent"
-          aria-hidden="true"
-        />
+        {!broken && (
+          <div
+            className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-1/3 bg-gradient-to-t from-coffee-brown/80 to-transparent"
+            aria-hidden="true"
+          />
+        )}
       </div>
 
       {/* body */}
@@ -84,12 +68,13 @@ function MenuCard({ item, currency, strip = false }) {
   )
 }
 
-// Shared stagger container variants (used by the preview strip and each
-// expanded category grid).
+// Shared stagger container variants (active-category grid + expanded grids).
 const containerVariants = {
   hidden: {},
-  show: { transition: { staggerChildren: 0.06, delayChildren: 0.05 } },
+  show: { transition: { staggerChildren: 0.05, delayChildren: 0.05 } },
 }
+
+const gridClass = 'grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4'
 
 export default function MenuSection() {
   const { menu, menuSection, currency } = businessConfig
@@ -97,35 +82,12 @@ export default function MenuSection() {
   const [expanded, setExpanded] = useState(false)
   const activeCategory = menu.find((c) => c.id === activeId) || menu[0]
 
-  // Track whether the preview strip can scroll further right, to show/hide the
-  // right-edge fade + chevron affordance.
-  const stripRef = useRef(null)
-  const [canScrollRight, setCanScrollRight] = useState(false)
-
-  const updateScrollHint = useCallback(() => {
-    const el = stripRef.current
-    if (!el) return
-    setCanScrollRight(el.scrollLeft + el.clientWidth < el.scrollWidth - 8)
-  }, [])
-
-  // Recompute on category change (content changes + scroll resets) and on resize.
-  useEffect(() => {
-    updateScrollHint()
-  }, [activeId, updateScrollHint])
-
-  useEffect(() => {
-    updateScrollHint()
-    window.addEventListener('resize', updateScrollHint)
-    return () => window.removeEventListener('resize', updateScrollHint)
-  }, [updateScrollHint])
-
-  const scrollRight = () => {
-    stripRef.current?.scrollBy({ left: 320, behavior: 'smooth' })
-  }
-
   return (
-    <section id="menu" className="relative overflow-hidden bg-mocha py-24 text-cream sm:py-32">
-      {/* subtle leaf accent framing the heading (decorative only) */}
+    <section
+      id="menu"
+      className="relative overflow-hidden bg-gradient-to-b from-espresso to-mocha py-24 text-cream sm:py-32"
+    >
+      {/* subtle leaf accent behind the heading (decorative only) */}
       <img
         src={businessConfig.decor.leaf}
         alt=""
@@ -151,7 +113,7 @@ export default function MenuSection() {
           </Reveal>
         </div>
 
-        {/* category tabs */}
+        {/* category tabs / filters */}
         <Reveal delay={0.1} className="mt-10">
           <div
             role="tablist"
@@ -187,56 +149,25 @@ export default function MenuSection() {
           </div>
         </Reveal>
 
-        {/* ── Preview strip: active category in a single horizontal, snap-
-            scrolling row. Scroll right to reveal the rest. ──────────────── */}
-        <div className="relative mt-12">
+        {/* ── Active category: EVERY item, in the full responsive grid.
+            Re-keyed per category so cards re-animate on each tab switch. ── */}
+        {!expanded && (
           <motion.div
             key={activeCategory.id}
-            ref={stripRef}
-            onScroll={updateScrollHint}
             initial="hidden"
             whileInView="show"
             viewport={{ once: true, amount: 0.05 }}
             variants={containerVariants}
-            className="no-scrollbar flex snap-x snap-mandatory gap-6 overflow-x-auto scroll-smooth pb-4"
+            className={`mt-12 ${gridClass}`}
           >
             {activeCategory.items.map((item) => (
-              <MenuCard key={item.name} item={item} currency={currency} strip />
+              <MenuCard key={item.name} item={item} currency={currency} />
             ))}
-            {/* trailing spacer so the last card can snap clear of the edge */}
-            <div className="w-1 shrink-0" aria-hidden="true" />
           </motion.div>
+        )}
 
-          {/* right-edge fade + chevron affordance (only while more to scroll) */}
-          <AnimatePresence>
-            {canScrollRight && (
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.25 }}
-                className="pointer-events-none absolute bottom-4 right-0 top-0 flex w-28 items-center justify-end"
-                style={{
-                  background:
-                    'linear-gradient(to right, transparent 0%, color-mix(in srgb, var(--color-mocha) 78%, transparent) 55%, var(--color-mocha) 100%)',
-                }}
-                aria-hidden="true"
-              >
-                <button
-                  type="button"
-                  onClick={scrollRight}
-                  aria-label="Scroll to see more drinks"
-                  className="pointer-events-auto mr-1 grid h-11 w-11 place-items-center rounded-full bg-caramel text-espresso shadow-card ring-1 ring-cream/10 transition-all hover:scale-105 hover:bg-cream"
-                >
-                  <ArrowRightIcon className="h-5 w-5" />
-                </button>
-              </motion.div>
-            )}
-          </AnimatePresence>
-        </div>
-
-        {/* ── Toggle: reveal / hide the full menu inline ──────────────────── */}
-        <div className="mt-9 flex justify-center">
+        {/* ── Toggle: show every category at once / back to tabbed view ──── */}
+        <div className="mt-12 flex justify-center">
           <button
             type="button"
             onClick={() => setExpanded((v) => !v)}
@@ -251,8 +182,7 @@ export default function MenuSection() {
           </button>
         </div>
 
-        {/* ── Expanded full menu: every item across every category, grouped,
-            in the responsive grid. Height + opacity animate smoothly. ──── */}
+        {/* ── Expanded: all 5 categories with their complete item lists ──── */}
         <AnimatePresence initial={false}>
           {expanded && (
             <motion.div
@@ -274,7 +204,7 @@ export default function MenuSection() {
                       whileInView="show"
                       viewport={{ once: true, amount: 0.03 }}
                       variants={containerVariants}
-                      className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
+                      className={`mt-8 ${gridClass}`}
                     >
                       {cat.items.map((item) => (
                         <MenuCard key={`${cat.id}-${item.name}`} item={item} currency={currency} />

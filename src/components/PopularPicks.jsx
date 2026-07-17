@@ -1,36 +1,44 @@
-import { useRef } from 'react'
+import { useRef, useState } from 'react'
 import { motion, useScroll, useTransform } from 'framer-motion'
 import { ShoppingCart, ArrowRight } from 'lucide-react'
 import { businessConfig } from '../businessConfig'
 import Reveal from './Reveal'
+import DrinkPlaceholder from './DrinkPlaceholder'
 import { ArrowLeftIcon, ArrowRightIcon } from './icons'
 
 function ProductCard({ product, currency }) {
+  const [broken, setBroken] = useState(false)
+
   return (
     <motion.article
       whileHover={{ y: -8 }}
       transition={{ type: 'spring', stiffness: 300, damping: 22 }}
       className="group relative flex w-[276px] shrink-0 snap-start flex-col overflow-hidden rounded-[1.5rem] border border-cream/10 bg-coffee-brown shadow-card transition-shadow duration-300 hover:shadow-glow sm:w-[300px]"
     >
-      {/* image area on top — neutral dark panel behind; real photo blends into
-          the card via a bottom gradient */}
-      <div className="relative aspect-[4/3] overflow-hidden bg-gradient-to-br from-coffee-brown to-espresso">
+      {/* image area on top — universal placeholder underneath; the real photo
+          covers it and blends into the card via a bottom gradient */}
+      <div className="relative aspect-[4/3] overflow-hidden">
+        <DrinkPlaceholder name={product.name} />
         {product.badge && (
           <span className="absolute left-4 top-4 z-20 rounded-full bg-caramel px-3 py-1 text-xs font-semibold text-espresso shadow-sm">
             {product.badge}
           </span>
         )}
-        <img
-          src={product.image}
-          alt={product.name}
-          loading="lazy"
-          onError={(e) => (e.currentTarget.style.display = 'none')}
-          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-        />
-        <div
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-coffee-brown/80 to-transparent"
-          aria-hidden="true"
-        />
+        {!broken && (
+          <img
+            src={product.image}
+            alt={product.name}
+            loading="lazy"
+            onError={() => setBroken(true)}
+            className="relative z-10 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+          />
+        )}
+        {!broken && (
+          <div
+            className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-1/3 bg-gradient-to-t from-coffee-brown/80 to-transparent"
+            aria-hidden="true"
+          />
+        )}
       </div>
 
       {/* body: name + price row, description, cart button bottom-right */}
@@ -100,7 +108,9 @@ export default function PopularPicks() {
     <section
       id="picks"
       ref={sectionRef}
-      className="relative overflow-hidden bg-espresso py-24 sm:py-32"
+      // continues the page's dark surface: flows out of About (mocha) and into
+      // the Menu section (espresso) with no visible seam
+      className="relative overflow-hidden bg-gradient-to-b from-mocha to-espresso py-24 sm:py-32"
     >
       {/* leaves + beans layered BEHIND the content, framing the corners */}
       <motion.img
