@@ -2,12 +2,17 @@ import { useRef, useState } from 'react'
 import { motion, useScroll, useTransform } from 'framer-motion'
 import { ShoppingCart, ArrowRight } from 'lucide-react'
 import { businessConfig } from '../businessConfig'
+import { useLang } from '../LanguageContext'
+import { resolveDrinkImage } from '../lib/drinkImages'
 import Reveal from './Reveal'
 import DrinkPlaceholder from './DrinkPlaceholder'
 import { ArrowLeftIcon, ArrowRightIcon } from './icons'
 
 function ProductCard({ product, currency }) {
   const [broken, setBroken] = useState(false)
+  // image resolved from the product NAME (fuzzy filename match)
+  const src = resolveDrinkImage(product.name)
+  const showImage = src && !broken
 
   return (
     <motion.article
@@ -24,16 +29,16 @@ function ProductCard({ product, currency }) {
             {product.badge}
           </span>
         )}
-        {!broken && (
+        {showImage && (
           <img
-            src={product.image}
+            src={src}
             alt={product.name}
             loading="lazy"
             onError={() => setBroken(true)}
             className="relative z-10 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
           />
         )}
-        {!broken && (
+        {showImage && (
           <div
             className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-1/3 bg-gradient-to-t from-coffee-brown/80 to-transparent"
             aria-hidden="true"
@@ -84,7 +89,9 @@ function ArrowButton({ dir, onClick }) {
 }
 
 export default function PopularPicks() {
-  const { popularPicks, currency, decor } = businessConfig
+  const { currency, decor } = businessConfig
+  const { content } = useLang()
+  const { popularPicks } = content
   const trackRef = useRef(null)
   const sectionRef = useRef(null)
 
@@ -120,7 +127,7 @@ export default function PopularPicks() {
         loading="lazy"
         onError={(e) => (e.currentTarget.style.display = 'none')}
         style={{ y: leafY1 }}
-        className="pointer-events-none absolute -left-28 -top-12 z-0 w-72 rotate-[145deg] opacity-30 blur-[2px] sm:w-96"
+        className="pointer-events-none absolute -left-28 -top-12 z-0 w-80 rotate-[145deg] opacity-60 blur-[1px] sm:w-[26rem]"
       />
       <motion.img
         src={decor.leaf}
@@ -129,7 +136,7 @@ export default function PopularPicks() {
         loading="lazy"
         onError={(e) => (e.currentTarget.style.display = 'none')}
         style={{ y: leafY2 }}
-        className="pointer-events-none absolute -bottom-16 -right-28 z-0 hidden w-80 -rotate-[20deg] opacity-25 blur-[3.5px] md:block"
+        className="pointer-events-none absolute -bottom-16 -right-28 z-0 hidden w-[26rem] -rotate-[20deg] opacity-55 blur-[2px] md:block"
       />
       <motion.img
         src={decor.beans}

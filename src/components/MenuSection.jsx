@@ -2,12 +2,17 @@ import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { ShoppingCart } from 'lucide-react'
 import { businessConfig } from '../businessConfig'
+import { useLang } from '../LanguageContext'
+import { resolveDrinkImage } from '../lib/drinkImages'
 import Reveal from './Reveal'
 import DrinkPlaceholder from './DrinkPlaceholder'
 import { ChevronDownIcon } from './icons'
 
 function MenuCard({ item, currency }) {
   const [broken, setBroken] = useState(false)
+  // image resolved from the item NAME (fuzzy filename match); no exact path needed
+  const src = resolveDrinkImage(item.name)
+  const showImage = src && !broken
 
   return (
     <motion.article
@@ -23,9 +28,9 @@ function MenuCard({ item, currency }) {
           covers it when present, and hides itself if the file is missing */}
       <div className="relative aspect-[4/3] overflow-hidden">
         <DrinkPlaceholder name={item.name} />
-        {!broken && (
+        {showImage && (
           <img
-            src={item.img}
+            src={src}
             alt={item.name}
             loading="lazy"
             onError={() => setBroken(true)}
@@ -33,7 +38,7 @@ function MenuCard({ item, currency }) {
           />
         )}
         {/* bottom blend into the card so text below stays readable */}
-        {!broken && (
+        {showImage && (
           <div
             className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-1/3 bg-gradient-to-t from-coffee-brown/80 to-transparent"
             aria-hidden="true"
@@ -77,7 +82,9 @@ const containerVariants = {
 const gridClass = 'grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4'
 
 export default function MenuSection() {
-  const { menu, menuSection, currency } = businessConfig
+  const { currency, decor } = businessConfig
+  const { content } = useLang()
+  const { menu, menuSection } = content
   const [activeId, setActiveId] = useState(menu[0]?.id)
   const [expanded, setExpanded] = useState(false)
   const activeCategory = menu.find((c) => c.id === activeId) || menu[0]
@@ -87,14 +94,14 @@ export default function MenuSection() {
       id="menu"
       className="relative overflow-hidden bg-gradient-to-b from-espresso to-mocha py-24 text-cream sm:py-32"
     >
-      {/* subtle leaf accent behind the heading (decorative only) */}
+      {/* glossy leaf accent behind the heading — visible but behind content */}
       <img
-        src={businessConfig.decor.leaf}
+        src={decor.leaf}
         alt=""
         aria-hidden="true"
         loading="lazy"
         onError={(e) => (e.currentTarget.style.display = 'none')}
-        className="pointer-events-none absolute -right-20 top-8 z-0 w-56 -rotate-[25deg] opacity-25 blur-[2.5px] sm:w-72"
+        className="pointer-events-none absolute -right-20 top-6 z-0 w-72 -rotate-[25deg] opacity-55 blur-[1.5px] sm:w-96"
       />
 
       <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8">
@@ -175,7 +182,7 @@ export default function MenuSection() {
             aria-controls="full-menu"
             className="group inline-flex items-center gap-2 rounded-full border-2 border-cream/25 bg-cream/5 px-8 py-3.5 text-base font-semibold text-cream transition-all hover:border-cream/50 hover:bg-cream/10"
           >
-            {expanded ? 'Show Less' : 'View Full Menu'}
+            {expanded ? menuSection.collapseLabel : menuSection.expandLabel}
             <ChevronDownIcon
               className={`h-5 w-5 transition-transform duration-300 ${expanded ? 'rotate-180' : ''}`}
             />

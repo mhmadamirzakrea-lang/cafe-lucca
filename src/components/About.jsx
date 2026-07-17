@@ -2,6 +2,7 @@ import { useRef } from 'react'
 import { motion, useScroll, useTransform } from 'framer-motion'
 import { Leaf, Flame, Coffee, Heart, ArrowRight } from 'lucide-react'
 import { businessConfig } from '../businessConfig'
+import { useLang } from '../LanguageContext'
 import Reveal from './Reveal'
 
 const iconMap = { Leaf, Flame, Coffee, Heart }
@@ -44,7 +45,9 @@ function AccentTitle({ title, accentWord }) {
 }
 
 export default function About() {
-  const { about, decor } = businessConfig
+  const { decor } = businessConfig
+  const { content } = useLang()
+  const { about } = content
   const ref = useRef(null)
   const { scrollYProgress } = useScroll({
     target: ref,
@@ -58,7 +61,7 @@ export default function About() {
       ref={ref}
       className="relative overflow-hidden bg-mocha py-24 text-cream sm:py-32"
     >
-      {/* glossy leaf bleeding in from the right edge */}
+      {/* glossy leaf bleeding in from the right edge — behind content (z-0) */}
       <motion.img
         src={decor.leaf}
         alt=""
@@ -66,7 +69,7 @@ export default function About() {
         loading="lazy"
         onError={(e) => (e.currentTarget.style.display = 'none')}
         style={{ y: leafY }}
-        className="pointer-events-none absolute -right-28 top-16 z-0 w-72 rotate-[160deg] opacity-35 blur-[2px] sm:w-96"
+        className="pointer-events-none absolute -right-24 top-14 z-0 w-80 rotate-[160deg] opacity-60 blur-[1px] sm:w-[26rem]"
       />
 
       <div className="relative z-10 mx-auto grid max-w-7xl items-center gap-14 px-5 sm:px-8 md:grid-cols-2 md:gap-16">
@@ -83,8 +86,10 @@ export default function About() {
             delay={0.3}
             className="absolute -bottom-5 -right-3 rounded-2xl bg-caramel px-5 py-4 text-espresso shadow-glow sm:right-6"
           >
-            <p className="font-display text-2xl font-semibold leading-none">10+</p>
-            <p className="mt-1 text-xs font-medium text-espresso/80">years of pour</p>
+            <p className="font-display text-2xl font-semibold leading-none">
+              {about.yearsBadge.value}
+            </p>
+            <p className="mt-1 text-xs font-medium text-espresso/80">{about.yearsBadge.label}</p>
           </Reveal>
         </div>
 

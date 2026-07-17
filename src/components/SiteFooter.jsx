@@ -1,11 +1,12 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { businessConfig } from '../businessConfig'
+import { useLang } from '../LanguageContext'
 import Reveal from './Reveal'
 import { CheckIcon } from './icons'
 
 function Newsletter() {
-  const { newsletter } = businessConfig
+  const { newsletter } = useLang().content
   const [email, setEmail] = useState('')
   const [sent, setSent] = useState(false)
 
@@ -35,7 +36,7 @@ function Newsletter() {
           className="mx-auto mt-8 flex max-w-md flex-col gap-3 sm:flex-row"
         >
           <label htmlFor="newsletter-email" className="sr-only">
-            Email address
+            {newsletter.emailLabel}
           </label>
           <input
             id="newsletter-email"
@@ -59,7 +60,8 @@ function Newsletter() {
 }
 
 export default function SiteFooter() {
-  const { brand, footer, decor } = businessConfig
+  const { brand, decor } = businessConfig
+  const { footer } = useLang().content
 
   return (
     <footer id="contact" className="relative overflow-hidden bg-espresso text-cream">

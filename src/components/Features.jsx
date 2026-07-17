@@ -1,9 +1,9 @@
-import { businessConfig } from '../businessConfig'
+import { useLang } from '../LanguageContext'
 import Reveal from './Reveal'
 import { featureIcons } from './icons'
 
 export default function Features() {
-  const { features } = businessConfig
+  const { features } = useLang().content
 
   return (
     // slightly deeper band than the surrounding sections

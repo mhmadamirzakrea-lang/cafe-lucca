@@ -8,6 +8,7 @@ import {
 } from 'framer-motion'
 import { Bean, Flame, Heart, Coffee, Leaf } from 'lucide-react'
 import { businessConfig } from '../businessConfig'
+import { useLang } from '../LanguageContext'
 
 const iconMap = { Bean, Flame, Heart, Coffee, Leaf }
 
@@ -24,7 +25,9 @@ function Steam({ delay, x, scale = 1 }) {
 }
 
 export default function Hero() {
-  const { hero, decor } = businessConfig
+  const { decor } = businessConfig
+  const { content } = useLang()
+  const { hero } = content
   const sectionRef = useRef(null)
 
   // If the cup PNG is missing, hide it cleanly (halo + steam still frame the
@@ -87,8 +90,9 @@ export default function Hero() {
         aria-hidden="true"
       />
 
-      {/* ── Parallax leaves — BEHIND the content, softly framing the corners.
-           Varied rotation/size/blur per layer for organic depth. ─────────── */}
+      {/* ── Parallax leaves — BEHIND the content (z-0, copy sits at z-30),
+           clearly visible glossy leaves framing the corners. Varied
+           rotation/size/blur per layer for organic depth. ─────────────────── */}
       <motion.img
         src={decor.leaf}
         alt=""
@@ -96,7 +100,7 @@ export default function Hero() {
         loading="lazy"
         onError={(e) => (e.currentTarget.style.display = 'none')}
         style={{ y: leafLeftScrollY, x: leafLeftX, translateY: leafLeftMY }}
-        className="pointer-events-none absolute -left-24 -top-10 z-0 w-56 rotate-[125deg] opacity-40 blur-[1.5px] sm:w-72 md:-left-16"
+        className="pointer-events-none absolute -left-24 -top-10 z-0 w-64 rotate-[125deg] opacity-65 blur-[0.5px] sm:w-80 md:-left-14"
       />
       <motion.img
         src={decor.leaf}
@@ -105,9 +109,9 @@ export default function Hero() {
         loading="lazy"
         onError={(e) => (e.currentTarget.style.display = 'none')}
         style={{ y: leafRightScrollY, x: leafRightX, translateY: leafRightMY }}
-        className="pointer-events-none absolute -right-28 top-16 z-0 w-64 -rotate-[35deg] opacity-30 blur-[3px] sm:w-96"
+        className="pointer-events-none absolute -right-28 top-14 z-0 w-72 -rotate-[35deg] opacity-55 blur-[1.5px] sm:w-[26rem]"
       />
-      {/* far-back leaf, bottom left — largest, most blurred */}
+      {/* far-back leaf, bottom left — largest, softest */}
       <motion.img
         src={decor.leaf}
         alt=""
@@ -115,7 +119,7 @@ export default function Hero() {
         loading="lazy"
         onError={(e) => (e.currentTarget.style.display = 'none')}
         style={{ y: leafLeftScrollY }}
-        className="pointer-events-none absolute -bottom-16 -left-32 z-0 hidden w-96 rotate-[15deg] opacity-25 blur-[4px] md:block"
+        className="pointer-events-none absolute -bottom-20 -left-32 z-0 hidden w-[26rem] rotate-[15deg] opacity-50 blur-[2.5px] md:block"
       />
 
       <div className="mx-auto grid max-w-7xl items-center gap-8 px-5 sm:px-8 md:grid-cols-2 md:gap-4">
@@ -224,7 +228,7 @@ export default function Hero() {
                 and a slight brightness pull-down softens the white rim. */}
             {!cupHidden && (
               <img
-                src={hero.cupImage}
+                src={decor.heroCup}
                 onError={() => setCupHidden(true)}
                 alt={hero.cupAlt}
                 className="absolute left-1/2 bottom-0 w-[135%] max-w-none -translate-x-1/2 drop-shadow-cup brightness-95 sm:w-[152%]"

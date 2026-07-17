@@ -1,6 +1,7 @@
 import { useLayoutEffect } from 'react'
 import { MotionConfig } from 'framer-motion'
 import { businessConfig } from './businessConfig'
+import { LanguageProvider } from './LanguageContext'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import About from './components/About'
@@ -27,17 +28,19 @@ export default function App() {
   return (
     // reducedMotion="user" makes every Framer animation respect the OS setting.
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen">
-        <Navbar />
-        <main>
-          <Hero />
-          <About />
-          <PopularPicks />
-          <MenuSection />
-          <Features />
-        </main>
-        <SiteFooter />
-      </div>
+      <LanguageProvider>
+        <div className="min-h-screen">
+          <Navbar />
+          <main>
+            <Hero />
+            <About />
+            <PopularPicks />
+            <MenuSection />
+            <Features />
+          </main>
+          <SiteFooter />
+        </div>
+      </LanguageProvider>
     </MotionConfig>
   )
 }

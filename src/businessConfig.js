@@ -1,33 +1,42 @@
 // ────────────────────────────────────────────────────────────────────────────
 //  businessConfig.js  —  Café Lucca
 //  SINGLE SOURCE OF TRUTH. Every editable field is marked with  // ⇐ EDIT
-//  Swap the brand name, copy, prices, links, and image paths here and the whole
-//  site updates. No need to touch component code.
 //
-//  IMAGES: all imagery lives in /public/images and is referenced by
-//  root-absolute path (e.g. '/images/hero-cup-splash.png'). If a file is
-//  missing, components fall back to a clean neutral placeholder.
+//  LANGUAGES: all user-facing copy lives under `en` and `nl` below — the same
+//  shape twice. The EN/NL toggle in the navbar swaps between them instantly.
+//  Drink names stay in their original form in both languages; descriptions,
+//  headings, buttons and labels are translated.
+//
+//  MENU IMAGES: drink photos are resolved AUTOMATICALLY from the item name —
+//  drop files into src/assets/menu/ (any of "menu-dirty-chai-latte.jpg",
+//  "menu-dirty-chai.jpg", "dirty-chai-latte.jpg" match the "Dirty Chai Latte"
+//  item). No per-item path needed; missing images get a clean placeholder and
+//  a console warning naming the file it looked for.
+//
+//  OTHER IMAGES (hero cup, leaf/bean accents, About collage) live in
+//  /public/images and are referenced by path below.
 // ────────────────────────────────────────────────────────────────────────────
 
 export const businessConfig = {
-  // ── Brand ────────────────────────────────────────────────────────────────
+  // ── Brand (not language-specific) ────────────────────────────────────────
   brand: {
     name: 'Café Lucca', // ⇐ EDIT  (easy-to-swap placeholder brand name)
     tagline: 'Specialty Coffee House', // ⇐ EDIT
-    // Optional logo image path; leave null to render the name as text.
-    logo: null, // ⇐ EDIT  (e.g. '/logo.svg')
+    logo: null, // ⇐ EDIT  (optional logo path, e.g. '/logo.svg'; null = text)
   },
 
   // ── Currency ─────────────────────────────────────────────────────────────
-  // Single symbol prepended to EVERY price across the site (Popular Picks +
-  // full Menu). Change it once here.
-  currency: '$', // ⇐ EDIT
+  currency: '$', // ⇐ EDIT  (prepended to every price, both languages)
+
+  // ── Languages available in the navbar toggle ─────────────────────────────
+  languages: [
+    { code: 'en', label: 'EN' }, // ⇐ EDIT
+    { code: 'nl', label: 'NL' }, // ⇐ EDIT
+  ],
 
   // ── Palette ──────────────────────────────────────────────────────────────
-  // Rich, immersive "inside a cup of coffee" colors. Edit here — these are
-  // applied to CSS variables at runtime (see applyPalette in App.jsx), so every
-  // Tailwind color utility across the site updates from this one object.
-  // Keys map 1:1 to tokens: `espresso` -> bg-espresso / text-espresso, etc.
+  // Applied to CSS variables at runtime (see applyPalette in App.jsx); every
+  // Tailwind color utility follows this one object.
   palette: {
     espresso: '#201009', // ⇐ EDIT  darkest — page base, hero, footer
     mocha: '#2A150C', // ⇐ EDIT  mid section layer
@@ -39,241 +48,385 @@ export const businessConfig = {
     sage: '#4E6B52', // ⇐ EDIT  glossy dark-green leaf tint only
   },
 
-  // ── Navigation ───────────────────────────────────────────────────────────
-  nav: {
-    links: [
-      { label: 'Home', href: '#home' }, // ⇐ EDIT
-      { label: 'About', href: '#about' }, // ⇐ EDIT
-      { label: 'Menu', href: '#menu' }, // ⇐ EDIT
-      { label: 'Perks', href: '#perks' }, // ⇐ EDIT
-      { label: 'Contact', href: '#contact' }, // ⇐ EDIT
-    ],
-    cta: { label: 'Order Now', href: '#menu' }, // ⇐ EDIT
-  },
-
-  // ── Hero ─────────────────────────────────────────────────────────────────
-  hero: {
-    eyebrow: 'Rich. Smooth. Perfect.', // ⇐ EDIT  (script accent label)
-    headline: 'A Warmer Way\nto Start Your Day', // ⇐ EDIT  (\n = line break; last line renders in caramel)
-    subhead:
-      'Sun-drenched mornings, single-origin beans, and that first unhurried sip. Café Lucca is where the city slows down.', // ⇐ EDIT
-    primaryCta: { label: 'Explore the Menu', href: '#menu' }, // ⇐ EDIT
-    secondaryCta: { label: 'Our Story', href: '#about' }, // ⇐ EDIT
-    // Breaking-frame cup: transparent PNG cutout (hidden gracefully if missing).
-    cupImage: '/images/hero-cup-splash.png', // ⇐ EDIT
-    cupAlt: 'A cup of Café Lucca coffee with a dynamic splash bursting out', // ⇐ EDIT
-    // Row of small trust badges (lucide icon names + labels).
-    badges: [
-      { icon: 'Bean', label: 'Premium Beans' }, // ⇐ EDIT
-      { icon: 'Flame', label: 'Expertly Roasted' }, // ⇐ EDIT
-      { icon: 'Heart', label: 'Made With Love' }, // ⇐ EDIT
-    ],
-  },
-
-  // ── About / "More Than Just Coffee" ──────────────────────────────────────
-  about: {
-    eyebrow: 'About Us', // ⇐ EDIT  (script accent label)
-    title: 'More Than Just Coffee', // ⇐ EDIT
-    accentWord: 'Coffee', // ⇐ EDIT  (this word in the title renders in caramel)
-    body: 'We source in tiny lots, roast in-house every week, and pull every shot like it matters — because it does. Pull up a chair; the good stuff takes a moment.', // ⇐ EDIT
-    // Each value point pairs a lucide-react icon name with its label.
-    // icon options: any lucide-react icon (e.g. Leaf, Flame, Coffee, Heart).
-    valueProps: [
-      { icon: 'Leaf', text: 'Ethically sourced, single-origin beans' }, // ⇐ EDIT
-      { icon: 'Flame', text: 'Roasted in-house, in small weekly batches' }, // ⇐ EDIT
-      { icon: 'Coffee', text: 'Oat, almond & house-made syrups, always' }, // ⇐ EDIT
-      { icon: 'Heart', text: 'A slow, sunlit room that welcomes you to stay' }, // ⇐ EDIT
-    ],
-    cta: { label: 'Learn More', href: '#menu' }, // ⇐ EDIT
-    // Photo collage: [0] = large frame, [1] = small top frame, [2] = beans frame.
-    collage: [
-      { src: '/images/about-main.jpg', alt: 'Inside Café Lucca — warm light over the espresso bar' }, // ⇐ EDIT
-      { src: '/images/about-top.jpg', alt: 'A barista finishing a pour at Café Lucca' }, // ⇐ EDIT
-      { src: '/images/about-beans.jpg', alt: 'Freshly roasted coffee beans' }, // ⇐ EDIT
-    ],
-  },
-
-  // ── Popular Picks (carousel) ─────────────────────────────────────────────
-  // Prices use the top-level `currency` above.
-  popularPicks: {
-    eyebrow: 'Our Signature', // ⇐ EDIT  (script accent label)
-    title: 'Popular Picks', // ⇐ EDIT
-    subtitle: 'The regulars order these on repeat.', // ⇐ EDIT
-    viewAllCta: { label: 'View Full Menu', href: '#menu' }, // ⇐ EDIT  (button below the carousel)
-    products: [
-      {
-        name: 'Honey Oat Latte', // ⇐ EDIT
-        desc: 'Double shot, steamed oat milk, a thread of raw honey.', // ⇐ EDIT
-        price: '5.40', // ⇐ EDIT
-        image: '/images/menu-honey-oat-latte.jpg', // ⇐ EDIT
-        badge: 'Bestseller', // ⇐ EDIT  (leave '' for none)
-      },
-      {
-        name: 'Velvet Mocha', // ⇐ EDIT
-        desc: 'Dark cocoa, espresso, and a soft cloud of foam.', // ⇐ EDIT
-        price: '5.90', // ⇐ EDIT
-        image: '/images/menu-velvet-mocha.jpg', // ⇐ EDIT
-        badge: '', // ⇐ EDIT
-      },
-      {
-        name: 'Sunlit Cold Brew', // ⇐ EDIT
-        desc: 'Steeped 18 hours, bright, smooth, low-acid.', // ⇐ EDIT
-        price: '4.80', // ⇐ EDIT
-        image: '/images/menu-sunlit-cold-brew.jpg', // ⇐ EDIT
-        badge: 'New', // ⇐ EDIT
-      },
-      {
-        name: 'Classic Flat White', // ⇐ EDIT
-        desc: 'Ristretto shots, silky microfoam, no fuss.', // ⇐ EDIT
-        price: '4.60', // ⇐ EDIT
-        image: '/images/menu-classic-flat-white.jpg', // ⇐ EDIT
-        badge: '', // ⇐ EDIT
-      },
-      {
-        name: 'Caramel Cortado', // ⇐ EDIT
-        desc: 'Equal parts espresso and milk, house caramel.', // ⇐ EDIT
-        price: '4.90', // ⇐ EDIT
-        image: '/images/menu-caramel-cortado.jpg', // ⇐ EDIT
-        badge: '', // ⇐ EDIT
-      },
-    ],
-  },
-
-  // ── Full Menu (tabbed / filterable) ──────────────────────────────────────
-  // The entire menu lives here — categories + items. Edit freely: names, descs,
-  // prices (numbers; the top-level `currency` is prepended automatically), and
-  // image paths. Images are plain public-folder paths (/images/...): drop the
-  // matching .jpg files into `public/images/` and they appear automatically —
-  // until then a clean placeholder is shown so the layout always works.
-  // Every field below is editable. // ⇐ EDIT
-  menu: [
-    {
-      id: 'espresso',
-      title: 'Espresso Based',
-      items: [
-        { name: 'Espresso', desc: 'Strong and bold — pure coffee in its truest form.', price: 3.2, img: '/images/menu-espresso.jpg' },
-        { name: 'Americano', desc: 'Espresso and hot water. Simple, smooth, mellow.', price: 3.6, img: '/images/menu-americano.jpg' },
-        { name: 'Latte', desc: 'Espresso and steamed milk. Creamy and comforting.', price: 4.4, img: '/images/menu-latte.jpg' },
-        { name: 'Cappuccino', desc: 'Espresso with equal steamed milk and foam. Rich and balanced.', price: 4.2, img: '/images/menu-cappuccino.jpg' },
-        { name: 'Flat White', desc: 'Espresso and steamed milk. Smooth, velvety, strong.', price: 4.6, img: '/images/menu-flat-white.jpg' },
-        { name: 'Mocha', desc: 'Espresso, chocolate and steamed milk. Coffee and chocolate in love.', price: 4.8, img: '/images/menu-mocha.jpg' },
-        { name: 'Macchiato', desc: 'Espresso with a splash of milk. Bold with a hint of soft.', price: 3.8, img: '/images/menu-macchiato.jpg' },
-      ],
-    },
-    {
-      id: 'milk',
-      title: 'Milk Based',
-      items: [
-        { name: 'Caffè Latte', desc: 'Espresso with lots of steamed milk. Mild, creamy, cozy.', price: 4.5, img: '/images/menu-caffe-latte.jpg' },
-        { name: 'Dirty Chai Latte', desc: 'Chai latte with a shot of espresso. Spiced, warm, energizing.', price: 4.9, img: '/images/menu-dirty-chai.jpg' },
-        { name: 'Matcha Latte', desc: 'Matcha and steamed milk. Earthy, calm, refreshing.', price: 4.9, img: '/images/menu-matcha-latte.jpg' },
-        { name: 'Golden Latte', desc: 'Turmeric, spices and steamed milk. Warm, cozy, healing.', price: 4.9, img: '/images/menu-golden-latte.jpg' },
-        { name: 'Hot Chocolate', desc: 'Chocolate and steamed milk. Sweet, rich, nostalgic.', price: 4.2, img: '/images/menu-hot-chocolate.jpg' },
-        { name: 'White Mocha', desc: 'Espresso, white chocolate and milk. Sweet, smooth, dreamy.', price: 4.8, img: '/images/menu-white-mocha.jpg' },
-      ],
-    },
-    {
-      id: 'iced',
-      title: 'Iced',
-      items: [
-        { name: 'Iced Americano', desc: 'Espresso, cold water and ice. Crisp, clean, refreshing.', price: 3.9, img: '/images/menu-iced-americano.jpg' },
-        { name: 'Iced Latte', desc: 'Espresso, milk and ice. Cool, smooth bliss.', price: 4.6, img: '/images/menu-iced-latte.jpg' },
-        { name: 'Iced Mocha', desc: 'Espresso, chocolate, milk and ice. A treat in a cup.', price: 4.9, img: '/images/menu-iced-mocha.jpg' },
-        { name: 'Cold Brew', desc: 'Steeped in cold water. Smooth, less acidic, strong.', price: 4.8, img: '/images/menu-cold-brew.jpg' },
-        { name: 'Nitro Cold Brew', desc: 'Cold brew infused with nitrogen. Velvety and bold.', price: 5.2, img: '/images/menu-nitro-cold-brew.jpg' },
-        { name: 'Iced Caramel Macchiato', desc: 'Milk, vanilla, espresso, ice and caramel. Sweet and beautiful.', price: 5.2, img: '/images/menu-iced-caramel-macchiato.jpg' },
-        { name: 'Iced Spanish Latte', desc: 'Espresso and sweetened condensed milk over ice. Sweet and bold.', price: 5.0, img: '/images/menu-iced-spanish-latte.jpg' },
-      ],
-    },
-    {
-      id: 'brewed',
-      title: 'Brewed',
-      items: [
-        { name: 'Drip Coffee', desc: 'Classic brewed coffee. Simple, balanced, reliable.', price: 3.0, img: '/images/menu-drip.jpg' },
-        { name: 'Pour Over', desc: 'Hand-poured perfection. Clean, aromatic, smooth.', price: 4.2, img: '/images/menu-pour-over.jpg' },
-        { name: 'French Press', desc: 'Steeped and pressed. Full-bodied and rich.', price: 4.0, img: '/images/menu-french-press.jpg' },
-        { name: 'Aeropress', desc: 'Smooth, rich, low acidity. Perfect balance.', price: 4.2, img: '/images/menu-aeropress.jpg' },
-      ],
-    },
-    {
-      id: 'specialty',
-      title: 'Specialty',
-      items: [
-        { name: 'Affogato', desc: 'Espresso over ice cream. Sweet, bold, indulgent.', price: 5.4, img: '/images/menu-affogato.jpg' },
-        { name: 'Irish Coffee', desc: 'Coffee, Irish whiskey, sugar and cream. Warm and strong.', price: 6.5, img: '/images/menu-irish-coffee.jpg' },
-        { name: 'Vietnamese', desc: 'Strong coffee, condensed milk and ice. Sweet and bold.', price: 4.8, img: '/images/menu-vietnamese.jpg' },
-        { name: 'Cloud Coffee', desc: 'Whipped coffee over milk. Light, fluffy, trendy.', price: 5.0, img: '/images/menu-cloud-coffee.jpg' },
-      ],
-    },
-  ],
-
-  // Optional heading copy for the full-menu section.
-  menuSection: {
-    eyebrow: 'The Full Menu', // ⇐ EDIT
-    title: 'Every Cup We Pour', // ⇐ EDIT
-    subtitle: 'Pick a category and explore — from single shots to slow specialties.', // ⇐ EDIT
-  },
-
-  // ── Features strip ───────────────────────────────────────────────────────
-  features: [
-    { icon: 'delivery', title: 'Free Delivery', text: 'On orders over $20, city-wide.' }, // ⇐ EDIT
-    { icon: 'fast', title: 'Fresh & Fast', text: 'Roasted this week, brewed to order.' }, // ⇐ EDIT
-    { icon: 'secure', title: 'Secure Payment', text: 'Encrypted checkout, every time.' }, // ⇐ EDIT
-    { icon: 'loyalty', title: 'Loyalty Rewards', text: 'Every 10th cup is on the house.' }, // ⇐ EDIT
-  ],
-
-  // ── Newsletter ───────────────────────────────────────────────────────────
-  newsletter: {
-    title: 'Stay in the Loop', // ⇐ EDIT
-    subtitle: 'Seasonal roasts, quiet-hour invites, and the occasional free pastry. No spam.', // ⇐ EDIT
-    placeholder: 'you@example.com', // ⇐ EDIT
-    buttonLabel: 'Subscribe', // ⇐ EDIT
-    successMessage: 'Welcome in — check your inbox for a little something.', // ⇐ EDIT
-  },
-
-  // ── Footer ───────────────────────────────────────────────────────────────
-  footer: {
-    blurb: 'A warm, sunlit specialty coffee house. Slow mornings encouraged.', // ⇐ EDIT
-    columns: [
-      {
-        heading: 'Quick Links', // ⇐ EDIT
-        links: [
-          { label: 'Home', href: '#home' }, // ⇐ EDIT
-          { label: 'About', href: '#about' }, // ⇐ EDIT
-          { label: 'Menu', href: '#menu' }, // ⇐ EDIT
-          { label: 'Popular Picks', href: '#picks' }, // ⇐ EDIT
-        ],
-      },
-      {
-        heading: 'Customer Care', // ⇐ EDIT
-        links: [
-          { label: 'Perks & Rewards', href: '#perks' }, // ⇐ EDIT
-          { label: 'Reservations', href: '#contact' }, // ⇐ EDIT
-          { label: 'Hours', href: '#contact' }, // ⇐ EDIT
-        ],
-      },
-    ],
-    // Rendered under the "Contact Us" heading.
-    contact: {
-      heading: 'Contact Us', // ⇐ EDIT
-      address: '18 Maple Court, Old Town', // ⇐ EDIT
-      phone: '(555) 019-2043', // ⇐ EDIT
-      email: 'hello@cafelucca.co', // ⇐ EDIT
-      hours: 'Mon–Sun · 7am – 6pm', // ⇐ EDIT
-    },
-    socials: [
-      { label: 'Instagram', href: 'https://instagram.com' }, // ⇐ EDIT
-      { label: 'Facebook', href: 'https://facebook.com' }, // ⇐ EDIT
-      { label: 'TikTok', href: 'https://tiktok.com' }, // ⇐ EDIT
-    ],
-    legal: '© 2026 Café Lucca. All rights reserved.', // ⇐ EDIT
-  },
-
-  // ── Decorative assets (parallax leaves & beans) ──────────────────────────
-  // Transparent PNG cutouts layered BEHIND content for framing accents.
+  // ── Decorative / structural images (not language-specific) ───────────────
   decor: {
-    leaf: '/images/leaf.png', // ⇐ EDIT
-    beans: '/images/coffee-beans.png', // ⇐ EDIT
+    leaf: '/images/leaf.png', // ⇐ EDIT  (glossy leaf accent, transparent PNG)
+    beans: '/images/coffee-beans.png', // ⇐ EDIT  (bean accent, transparent PNG)
+    heroCup: '/images/hero-cup-splash.png', // ⇐ EDIT  (breaking-frame hero cutout)
+  },
+
+  // ══════════════════════════════════════════════════════════════════════════
+  //  ENGLISH — all user-facing copy // ⇐ EDIT
+  // ══════════════════════════════════════════════════════════════════════════
+  en: {
+    nav: {
+      links: [
+        { label: 'Home', href: '#home' }, // ⇐ EDIT
+        { label: 'About', href: '#about' }, // ⇐ EDIT
+        { label: 'Menu', href: '#menu' }, // ⇐ EDIT
+        { label: 'Perks', href: '#perks' }, // ⇐ EDIT
+        { label: 'Contact', href: '#contact' }, // ⇐ EDIT
+      ],
+      cta: { label: 'Order Now', href: '#menu' }, // ⇐ EDIT
+    },
+
+    hero: {
+      eyebrow: 'Rich. Smooth. Perfect.', // ⇐ EDIT  (script accent label)
+      headline: 'A Warmer Way\nto Start Your Day', // ⇐ EDIT  (\n = line break; last line renders in caramel)
+      subhead:
+        'Sun-drenched mornings, single-origin beans, and that first unhurried sip. Café Lucca is where the city slows down.', // ⇐ EDIT
+      primaryCta: { label: 'Explore the Menu', href: '#menu' }, // ⇐ EDIT
+      secondaryCta: { label: 'Our Story', href: '#about' }, // ⇐ EDIT
+      cupAlt: 'A cup of Café Lucca coffee with a dynamic splash bursting out', // ⇐ EDIT
+      badges: [
+        { icon: 'Bean', label: 'Premium Beans' }, // ⇐ EDIT
+        { icon: 'Flame', label: 'Expertly Roasted' }, // ⇐ EDIT
+        { icon: 'Heart', label: 'Made With Love' }, // ⇐ EDIT
+      ],
+    },
+
+    about: {
+      eyebrow: 'About Us', // ⇐ EDIT  (script accent label)
+      title: 'More Than Just Coffee', // ⇐ EDIT
+      accentWord: 'Coffee', // ⇐ EDIT  (this word in the title renders in caramel)
+      body: 'We source in tiny lots, roast in-house every week, and pull every shot like it matters — because it does. Pull up a chair; the good stuff takes a moment.', // ⇐ EDIT
+      valueProps: [
+        { icon: 'Leaf', text: 'Ethically sourced, single-origin beans' }, // ⇐ EDIT
+        { icon: 'Flame', text: 'Roasted in-house, in small weekly batches' }, // ⇐ EDIT
+        { icon: 'Coffee', text: 'Oat, almond & house-made syrups, always' }, // ⇐ EDIT
+        { icon: 'Heart', text: 'A slow, sunlit room that welcomes you to stay' }, // ⇐ EDIT
+      ],
+      cta: { label: 'Learn More', href: '#menu' }, // ⇐ EDIT
+      yearsBadge: { value: '10+', label: 'years of pour' }, // ⇐ EDIT
+      // [0] = large frame, [1] = small top frame, [2] = beans frame.
+      collage: [
+        { src: '/images/about-main.jpg', alt: 'Inside Café Lucca — warm light over the espresso bar' }, // ⇐ EDIT
+        { src: '/images/about-top.jpg', alt: 'A barista finishing a pour at Café Lucca' }, // ⇐ EDIT
+        { src: '/images/about-beans.jpg', alt: 'Freshly roasted coffee beans' }, // ⇐ EDIT
+      ],
+    },
+
+    popularPicks: {
+      eyebrow: 'Our Signature', // ⇐ EDIT  (script accent label)
+      title: 'Popular Picks', // ⇐ EDIT
+      subtitle: 'The regulars order these on repeat.', // ⇐ EDIT
+      viewAllCta: { label: 'View Full Menu', href: '#menu' }, // ⇐ EDIT
+      products: [
+        { name: 'Honey Oat Latte', desc: 'Double shot, steamed oat milk, a thread of raw honey.', price: 5.4, badge: 'Bestseller' }, // ⇐ EDIT
+        { name: 'Velvet Mocha', desc: 'Dark cocoa, espresso, and a soft cloud of foam.', price: 5.9, badge: '' }, // ⇐ EDIT
+        { name: 'Sunlit Cold Brew', desc: 'Steeped 18 hours, bright, smooth, low-acid.', price: 4.8, badge: 'New' }, // ⇐ EDIT
+        { name: 'Classic Flat White', desc: 'Ristretto shots, silky microfoam, no fuss.', price: 4.6, badge: '' }, // ⇐ EDIT
+        { name: 'Caramel Cortado', desc: 'Equal parts espresso and milk, house caramel.', price: 4.9, badge: '' }, // ⇐ EDIT
+      ],
+    },
+
+    menuSection: {
+      eyebrow: 'The Full Menu', // ⇐ EDIT
+      title: 'Every Cup We Pour', // ⇐ EDIT
+      subtitle: 'Pick a category and explore — from single shots to slow specialties.', // ⇐ EDIT
+      expandLabel: 'View Full Menu', // ⇐ EDIT
+      collapseLabel: 'Show Less', // ⇐ EDIT
+    },
+
+    // Full menu — images resolve automatically from each item's name.
+    menu: [
+      {
+        id: 'espresso',
+        title: 'Espresso Based', // ⇐ EDIT
+        items: [
+          { name: 'Espresso', desc: 'Strong and bold — pure coffee in its truest form.', price: 3.2 }, // ⇐ EDIT
+          { name: 'Americano', desc: 'Espresso and hot water. Simple, smooth, mellow.', price: 3.6 }, // ⇐ EDIT
+          { name: 'Latte', desc: 'Espresso and steamed milk. Creamy and comforting.', price: 4.4 }, // ⇐ EDIT
+          { name: 'Cappuccino', desc: 'Espresso with equal steamed milk and foam. Rich and balanced.', price: 4.2 }, // ⇐ EDIT
+          { name: 'Flat White', desc: 'Espresso and steamed milk. Smooth, velvety, strong.', price: 4.6 }, // ⇐ EDIT
+          { name: 'Mocha', desc: 'Espresso, chocolate and steamed milk. Coffee and chocolate in love.', price: 4.8 }, // ⇐ EDIT
+          { name: 'Macchiato', desc: 'Espresso with a splash of milk. Bold with a hint of soft.', price: 3.8 }, // ⇐ EDIT
+        ],
+      },
+      {
+        id: 'milk',
+        title: 'Milk Based', // ⇐ EDIT
+        items: [
+          { name: 'Caffè Latte', desc: 'Espresso with lots of steamed milk. Mild, creamy, cozy.', price: 4.5 }, // ⇐ EDIT
+          { name: 'Dirty Chai Latte', desc: 'Chai latte with a shot of espresso. Spiced, warm, energizing.', price: 4.9 }, // ⇐ EDIT
+          { name: 'Matcha Latte', desc: 'Matcha and steamed milk. Earthy, calm, refreshing.', price: 4.9 }, // ⇐ EDIT
+          { name: 'Golden Latte', desc: 'Turmeric, spices and steamed milk. Warm, cozy, healing.', price: 4.9 }, // ⇐ EDIT
+          { name: 'Hot Chocolate', desc: 'Chocolate and steamed milk. Sweet, rich, nostalgic.', price: 4.2 }, // ⇐ EDIT
+          { name: 'White Mocha', desc: 'Espresso, white chocolate and milk. Sweet, smooth, dreamy.', price: 4.8 }, // ⇐ EDIT
+        ],
+      },
+      {
+        id: 'iced',
+        title: 'Iced', // ⇐ EDIT
+        items: [
+          { name: 'Iced Americano', desc: 'Espresso, cold water and ice. Crisp, clean, refreshing.', price: 3.9 }, // ⇐ EDIT
+          { name: 'Iced Latte', desc: 'Espresso, milk and ice. Cool, smooth bliss.', price: 4.6 }, // ⇐ EDIT
+          { name: 'Iced Mocha', desc: 'Espresso, chocolate, milk and ice. A treat in a cup.', price: 4.9 }, // ⇐ EDIT
+          { name: 'Cold Brew', desc: 'Steeped in cold water. Smooth, less acidic, strong.', price: 4.8 }, // ⇐ EDIT
+          { name: 'Nitro Cold Brew', desc: 'Cold brew infused with nitrogen. Velvety and bold.', price: 5.2 }, // ⇐ EDIT
+          { name: 'Iced Caramel Macchiato', desc: 'Milk, vanilla, espresso, ice and caramel. Sweet and beautiful.', price: 5.2 }, // ⇐ EDIT
+          { name: 'Iced Spanish Latte', desc: 'Espresso and sweetened condensed milk over ice. Sweet and bold.', price: 5.0 }, // ⇐ EDIT
+        ],
+      },
+      {
+        id: 'brewed',
+        title: 'Brewed', // ⇐ EDIT
+        items: [
+          { name: 'Drip Coffee', desc: 'Classic brewed coffee. Simple, balanced, reliable.', price: 3.0 }, // ⇐ EDIT
+          { name: 'Pour Over', desc: 'Hand-poured perfection. Clean, aromatic, smooth.', price: 4.2 }, // ⇐ EDIT
+          { name: 'French Press', desc: 'Steeped and pressed. Full-bodied and rich.', price: 4.0 }, // ⇐ EDIT
+          { name: 'Aeropress', desc: 'Smooth, rich, low acidity. Perfect balance.', price: 4.2 }, // ⇐ EDIT
+        ],
+      },
+      {
+        id: 'specialty',
+        title: 'Specialty', // ⇐ EDIT
+        items: [
+          { name: 'Affogato', desc: 'Espresso over ice cream. Sweet, bold, indulgent.', price: 5.4 }, // ⇐ EDIT
+          { name: 'Irish Coffee', desc: 'Coffee, Irish whiskey, sugar and cream. Warm and strong.', price: 6.5 }, // ⇐ EDIT
+          { name: 'Vietnamese', desc: 'Strong coffee, condensed milk and ice. Sweet and bold.', price: 4.8 }, // ⇐ EDIT
+          { name: 'Cloud Coffee', desc: 'Whipped coffee over milk. Light, fluffy, trendy.', price: 5.0 }, // ⇐ EDIT
+        ],
+      },
+    ],
+
+    features: [
+      { icon: 'delivery', title: 'Free Delivery', text: 'On orders over $20, city-wide.' }, // ⇐ EDIT
+      { icon: 'fast', title: 'Fresh & Fast', text: 'Roasted this week, brewed to order.' }, // ⇐ EDIT
+      { icon: 'secure', title: 'Secure Payment', text: 'Encrypted checkout, every time.' }, // ⇐ EDIT
+      { icon: 'loyalty', title: 'Loyalty Rewards', text: 'Every 10th cup is on the house.' }, // ⇐ EDIT
+    ],
+
+    newsletter: {
+      title: 'Stay in the Loop', // ⇐ EDIT
+      subtitle: 'Seasonal roasts, quiet-hour invites, and the occasional free pastry. No spam.', // ⇐ EDIT
+      emailLabel: 'Email address', // ⇐ EDIT  (screen-reader label)
+      placeholder: 'you@example.com', // ⇐ EDIT
+      buttonLabel: 'Subscribe', // ⇐ EDIT
+      successMessage: 'Welcome in — check your inbox for a little something.', // ⇐ EDIT
+    },
+
+    footer: {
+      blurb: 'A warm, cozy specialty coffee house. Slow mornings encouraged.', // ⇐ EDIT
+      columns: [
+        {
+          heading: 'Quick Links', // ⇐ EDIT
+          links: [
+            { label: 'Home', href: '#home' }, // ⇐ EDIT
+            { label: 'About', href: '#about' }, // ⇐ EDIT
+            { label: 'Menu', href: '#menu' }, // ⇐ EDIT
+            { label: 'Popular Picks', href: '#picks' }, // ⇐ EDIT
+          ],
+        },
+        {
+          heading: 'Customer Care', // ⇐ EDIT
+          links: [
+            { label: 'Perks & Rewards', href: '#perks' }, // ⇐ EDIT
+            { label: 'Reservations', href: '#contact' }, // ⇐ EDIT
+            { label: 'Hours', href: '#contact' }, // ⇐ EDIT
+          ],
+        },
+      ],
+      contact: {
+        heading: 'Contact Us', // ⇐ EDIT
+        address: '18 Maple Court, Old Town', // ⇐ EDIT
+        phone: '(555) 019-2043', // ⇐ EDIT
+        email: 'hello@cafelucca.co', // ⇐ EDIT
+        hours: 'Mon–Sun · 7am – 6pm', // ⇐ EDIT
+      },
+      socials: [
+        { label: 'Instagram', href: 'https://instagram.com' }, // ⇐ EDIT
+        { label: 'Facebook', href: 'https://facebook.com' }, // ⇐ EDIT
+        { label: 'TikTok', href: 'https://tiktok.com' }, // ⇐ EDIT
+      ],
+      legal: '© 2026 Café Lucca. All rights reserved.', // ⇐ EDIT
+    },
+  },
+
+  // ══════════════════════════════════════════════════════════════════════════
+  //  NEDERLANDS — alle zichtbare teksten // ⇐ EDIT
+  // ══════════════════════════════════════════════════════════════════════════
+  nl: {
+    nav: {
+      links: [
+        { label: 'Home', href: '#home' }, // ⇐ EDIT
+        { label: 'Over ons', href: '#about' }, // ⇐ EDIT
+        { label: 'Menu', href: '#menu' }, // ⇐ EDIT
+        { label: "Extra's", href: '#perks' }, // ⇐ EDIT
+        { label: 'Contact', href: '#contact' }, // ⇐ EDIT
+      ],
+      cta: { label: 'Bestel nu', href: '#menu' }, // ⇐ EDIT
+    },
+
+    hero: {
+      eyebrow: 'Rijk. Zacht. Perfect.', // ⇐ EDIT
+      headline: 'Een warmere start\nvan je dag', // ⇐ EDIT
+      subhead:
+        'Zonovergoten ochtenden, single-origin bonen en die eerste rustige slok. Bij Café Lucca vertraagt de stad.', // ⇐ EDIT
+      primaryCta: { label: 'Bekijk het menu', href: '#menu' }, // ⇐ EDIT
+      secondaryCta: { label: 'Ons verhaal', href: '#about' }, // ⇐ EDIT
+      cupAlt: 'Een kop Café Lucca-koffie met een dynamische splash', // ⇐ EDIT
+      badges: [
+        { icon: 'Bean', label: 'Premium bonen' }, // ⇐ EDIT
+        { icon: 'Flame', label: 'Vakkundig gebrand' }, // ⇐ EDIT
+        { icon: 'Heart', label: 'Met liefde gemaakt' }, // ⇐ EDIT
+      ],
+    },
+
+    about: {
+      eyebrow: 'Over ons', // ⇐ EDIT
+      title: 'Meer dan alleen koffie', // ⇐ EDIT
+      accentWord: 'koffie', // ⇐ EDIT
+      body: 'Wij kopen kleine partijen in, branden wekelijks in eigen huis en zetten iedere shot met zorg — omdat het ertoe doet. Schuif gerust aan; het goede werk vraagt om een momentje.', // ⇐ EDIT
+      valueProps: [
+        { icon: 'Leaf', text: 'Ethisch ingekochte single-origin bonen' }, // ⇐ EDIT
+        { icon: 'Flame', text: 'In eigen huis gebrand, in kleine wekelijkse batches' }, // ⇐ EDIT
+        { icon: 'Coffee', text: 'Altijd haver, amandel & huisgemaakte siropen' }, // ⇐ EDIT
+        { icon: 'Heart', text: 'Een rustige, zonnige ruimte waar je mag blijven' }, // ⇐ EDIT
+      ],
+      cta: { label: 'Lees meer', href: '#menu' }, // ⇐ EDIT
+      yearsBadge: { value: '10+', label: 'jaar vakmanschap' }, // ⇐ EDIT
+      collage: [
+        { src: '/images/about-main.jpg', alt: 'Binnen bij Café Lucca — warm licht boven de espressobar' }, // ⇐ EDIT
+        { src: '/images/about-top.jpg', alt: 'Een barista die een pour afrondt bij Café Lucca' }, // ⇐ EDIT
+        { src: '/images/about-beans.jpg', alt: 'Vers gebrande koffiebonen' }, // ⇐ EDIT
+      ],
+    },
+
+    popularPicks: {
+      eyebrow: 'Onze signatuur', // ⇐ EDIT
+      title: 'Populaire keuzes', // ⇐ EDIT
+      subtitle: 'Onze vaste gasten bestellen deze keer op keer.', // ⇐ EDIT
+      viewAllCta: { label: 'Bekijk het volledige menu', href: '#menu' }, // ⇐ EDIT
+      products: [
+        { name: 'Honey Oat Latte', desc: 'Dubbele shot, gestoomde havermelk, een draadje rauwe honing.', price: 5.4, badge: 'Bestseller' }, // ⇐ EDIT
+        { name: 'Velvet Mocha', desc: 'Pure cacao, espresso en een zachte wolk van schuim.', price: 5.9, badge: '' }, // ⇐ EDIT
+        { name: 'Sunlit Cold Brew', desc: '18 uur getrokken, helder, zacht, mild van zuur.', price: 4.8, badge: 'Nieuw' }, // ⇐ EDIT
+        { name: 'Classic Flat White', desc: 'Ristretto-shots, zijdezacht microschuim, zonder poespas.', price: 4.6, badge: '' }, // ⇐ EDIT
+        { name: 'Caramel Cortado', desc: 'Gelijke delen espresso en melk, huisgemaakte karamel.', price: 4.9, badge: '' }, // ⇐ EDIT
+      ],
+    },
+
+    menuSection: {
+      eyebrow: 'Het volledige menu', // ⇐ EDIT
+      title: 'Elke kop die we schenken', // ⇐ EDIT
+      subtitle: 'Kies een categorie en ontdek — van enkele shots tot langzame specialiteiten.', // ⇐ EDIT
+      expandLabel: 'Bekijk het volledige menu', // ⇐ EDIT
+      collapseLabel: 'Toon minder', // ⇐ EDIT
+    },
+
+    menu: [
+      {
+        id: 'espresso',
+        title: 'Espressobasis', // ⇐ EDIT
+        items: [
+          { name: 'Espresso', desc: 'Sterk en krachtig — pure koffie in zijn puurste vorm.', price: 3.2 }, // ⇐ EDIT
+          { name: 'Americano', desc: 'Espresso met heet water. Simpel, zacht, mild.', price: 3.6 }, // ⇐ EDIT
+          { name: 'Latte', desc: 'Espresso met gestoomde melk. Romig en vertrouwd.', price: 4.4 }, // ⇐ EDIT
+          { name: 'Cappuccino', desc: 'Espresso met evenveel gestoomde melk en schuim. Rijk en in balans.', price: 4.2 }, // ⇐ EDIT
+          { name: 'Flat White', desc: 'Espresso en gestoomde melk. Zacht, fluweelachtig, sterk.', price: 4.6 }, // ⇐ EDIT
+          { name: 'Mocha', desc: 'Espresso, chocolade en gestoomde melk. Koffie en chocolade, smoorverliefd.', price: 4.8 }, // ⇐ EDIT
+          { name: 'Macchiato', desc: 'Espresso met een scheutje melk. Krachtig met een zachte toets.', price: 3.8 }, // ⇐ EDIT
+        ],
+      },
+      {
+        id: 'milk',
+        title: 'Met melk', // ⇐ EDIT
+        items: [
+          { name: 'Caffè Latte', desc: 'Espresso met veel gestoomde melk. Mild, romig, behaaglijk.', price: 4.5 }, // ⇐ EDIT
+          { name: 'Dirty Chai Latte', desc: 'Chai latte met een shot espresso. Kruidig, warm, energiek.', price: 4.9 }, // ⇐ EDIT
+          { name: 'Matcha Latte', desc: 'Matcha met gestoomde melk. Aards, kalm, verfrissend.', price: 4.9 }, // ⇐ EDIT
+          { name: 'Golden Latte', desc: 'Kurkuma, specerijen en gestoomde melk. Warm, behaaglijk, helend.', price: 4.9 }, // ⇐ EDIT
+          { name: 'Hot Chocolate', desc: 'Chocolade en gestoomde melk. Zoet, rijk, nostalgisch.', price: 4.2 }, // ⇐ EDIT
+          { name: 'White Mocha', desc: 'Espresso, witte chocolade en melk. Zoet, zacht, dromerig.', price: 4.8 }, // ⇐ EDIT
+        ],
+      },
+      {
+        id: 'iced',
+        title: 'IJskoffie', // ⇐ EDIT
+        items: [
+          { name: 'Iced Americano', desc: 'Espresso, koud water en ijs. Fris, helder, verkwikkend.', price: 3.9 }, // ⇐ EDIT
+          { name: 'Iced Latte', desc: 'Espresso, melk en ijs. Koele, zachte verwennerij.', price: 4.6 }, // ⇐ EDIT
+          { name: 'Iced Mocha', desc: 'Espresso, chocolade, melk en ijs. Een traktatie in een glas.', price: 4.9 }, // ⇐ EDIT
+          { name: 'Cold Brew', desc: 'Getrokken in koud water. Zacht, minder zuur, sterk.', price: 4.8 }, // ⇐ EDIT
+          { name: 'Nitro Cold Brew', desc: 'Cold brew met stikstof. Fluweelzacht en krachtig.', price: 5.2 }, // ⇐ EDIT
+          { name: 'Iced Caramel Macchiato', desc: 'Melk, vanille, espresso, ijs en karamel. Zoet en prachtig.', price: 5.2 }, // ⇐ EDIT
+          { name: 'Iced Spanish Latte', desc: 'Espresso met gezoete gecondenseerde melk op ijs. Zoet en krachtig.', price: 5.0 }, // ⇐ EDIT
+        ],
+      },
+      {
+        id: 'brewed',
+        title: 'Filterkoffie', // ⇐ EDIT
+        items: [
+          { name: 'Drip Coffee', desc: 'Klassieke filterkoffie. Simpel, in balans, betrouwbaar.', price: 3.0 }, // ⇐ EDIT
+          { name: 'Pour Over', desc: 'Met de hand opgeschonken. Zuiver, aromatisch, zacht.', price: 4.2 }, // ⇐ EDIT
+          { name: 'French Press', desc: 'Getrokken en geperst. Vol van smaak en rijk.', price: 4.0 }, // ⇐ EDIT
+          { name: 'Aeropress', desc: 'Zacht, rijk, weinig zuur. Perfecte balans.', price: 4.2 }, // ⇐ EDIT
+        ],
+      },
+      {
+        id: 'specialty',
+        title: 'Specialiteiten', // ⇐ EDIT
+        items: [
+          { name: 'Affogato', desc: 'Espresso over roomijs. Zoet, krachtig, decadent.', price: 5.4 }, // ⇐ EDIT
+          { name: 'Irish Coffee', desc: 'Koffie, Ierse whiskey, suiker en room. Warm en sterk.', price: 6.5 }, // ⇐ EDIT
+          { name: 'Vietnamese', desc: 'Sterke koffie, gecondenseerde melk en ijs. Zoet en krachtig.', price: 4.8 }, // ⇐ EDIT
+          { name: 'Cloud Coffee', desc: 'Opgeklopte koffie op melk. Licht, luchtig, trendy.', price: 5.0 }, // ⇐ EDIT
+        ],
+      },
+    ],
+
+    features: [
+      { icon: 'delivery', title: 'Gratis bezorging', text: 'Bij bestellingen boven $20, door de hele stad.' }, // ⇐ EDIT
+      { icon: 'fast', title: 'Vers & snel', text: 'Deze week gebrand, per bestelling gezet.' }, // ⇐ EDIT
+      { icon: 'secure', title: 'Veilig betalen', text: 'Versleuteld afrekenen, altijd.' }, // ⇐ EDIT
+      { icon: 'loyalty', title: 'Spaarprogramma', text: 'Elke tiende kop is van het huis.' }, // ⇐ EDIT
+    ],
+
+    newsletter: {
+      title: 'Blijf op de hoogte', // ⇐ EDIT
+      subtitle: 'Seizoensbrandingen, uitnodigingen voor rustige uren en zo nu en dan een gratis gebakje. Geen spam.', // ⇐ EDIT
+      emailLabel: 'E-mailadres', // ⇐ EDIT
+      placeholder: 'jij@voorbeeld.nl', // ⇐ EDIT
+      buttonLabel: 'Aanmelden', // ⇐ EDIT
+      successMessage: 'Welkom — check je inbox voor een kleine attentie.', // ⇐ EDIT
+    },
+
+    footer: {
+      blurb: 'Een warm, sfeervol specialty-koffiehuis. Langzame ochtenden aangemoedigd.', // ⇐ EDIT
+      columns: [
+        {
+          heading: 'Snelle links', // ⇐ EDIT
+          links: [
+            { label: 'Home', href: '#home' }, // ⇐ EDIT
+            { label: 'Over ons', href: '#about' }, // ⇐ EDIT
+            { label: 'Menu', href: '#menu' }, // ⇐ EDIT
+            { label: 'Populaire keuzes', href: '#picks' }, // ⇐ EDIT
+          ],
+        },
+        {
+          heading: 'Klantenservice', // ⇐ EDIT
+          links: [
+            { label: "Extra's & beloningen", href: '#perks' }, // ⇐ EDIT
+            { label: 'Reserveringen', href: '#contact' }, // ⇐ EDIT
+            { label: 'Openingstijden', href: '#contact' }, // ⇐ EDIT
+          ],
+        },
+      ],
+      contact: {
+        heading: 'Contact', // ⇐ EDIT
+        address: '18 Maple Court, Old Town', // ⇐ EDIT
+        phone: '(555) 019-2043', // ⇐ EDIT
+        email: 'hello@cafelucca.co', // ⇐ EDIT
+        hours: 'Ma–Zo · 7:00 – 18:00', // ⇐ EDIT
+      },
+      socials: [
+        { label: 'Instagram', href: 'https://instagram.com' }, // ⇐ EDIT
+        { label: 'Facebook', href: 'https://facebook.com' }, // ⇐ EDIT
+        { label: 'TikTok', href: 'https://tiktok.com' }, // ⇐ EDIT
+      ],
+      legal: '© 2026 Café Lucca. Alle rechten voorbehouden.', // ⇐ EDIT
+    },
   },
 }
 

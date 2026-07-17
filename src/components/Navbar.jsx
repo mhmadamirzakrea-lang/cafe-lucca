@@ -1,9 +1,41 @@
 import { useEffect, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { businessConfig } from '../businessConfig'
+import { useLang } from '../LanguageContext'
+
+// EN / NL switcher — active language highlighted in caramel.
+function LanguageToggle({ className = '' }) {
+  const { lang, setLang } = useLang()
+  return (
+    <div
+      className={`flex items-center gap-0.5 rounded-full ring-1 ring-cream/20 ${className}`}
+      role="group"
+      aria-label="Language"
+    >
+      {businessConfig.languages.map(({ code, label }) => {
+        const active = code === lang
+        return (
+          <button
+            key={code}
+            type="button"
+            onClick={() => setLang(code)}
+            aria-pressed={active}
+            className={`rounded-full px-3 py-1.5 text-xs font-bold tracking-wide transition-colors ${
+              active ? 'bg-caramel text-espresso' : 'text-cream-muted hover:text-caramel'
+            }`}
+          >
+            {label}
+          </button>
+        )
+      })}
+    </div>
+  )
+}
 
 export default function Navbar() {
-  const { brand, nav } = businessConfig
+  const { brand } = businessConfig
+  const { content } = useLang()
+  const { nav } = content
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
 
@@ -23,9 +55,7 @@ export default function Navbar() {
     >
       <div
         className={`transition-all duration-300 ${
-          scrolled
-            ? 'bg-espresso/85 shadow-nav backdrop-blur-md'
-            : 'bg-transparent'
+          scrolled ? 'bg-espresso/85 shadow-nav backdrop-blur-md' : 'bg-transparent'
         }`}
       >
         <nav className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 sm:px-8">
@@ -55,7 +85,7 @@ export default function Navbar() {
           {/* Desktop links */}
           <ul className="hidden items-center gap-8 md:flex">
             {nav.links.map((link) => (
-              <li key={link.label}>
+              <li key={link.href}>
                 <a
                   href={link.href}
                   className="text-sm font-medium text-cream-muted transition-colors hover:text-caramel"
@@ -67,6 +97,9 @@ export default function Navbar() {
           </ul>
 
           <div className="flex items-center gap-3">
+            {/* language toggle — desktop, next to the CTA */}
+            <LanguageToggle className="hidden md:flex" />
+
             <a
               href={nav.cta.href}
               className="hidden rounded-full bg-caramel px-5 py-2.5 text-sm font-semibold text-espresso shadow-sm transition-all hover:bg-terracotta hover:text-cream hover:shadow-md sm:inline-block"
@@ -102,7 +135,7 @@ export default function Navbar() {
           >
             <ul className="mx-auto flex max-w-7xl flex-col gap-1 px-5 py-4">
               {nav.links.map((link) => (
-                <li key={link.label}>
+                <li key={link.href}>
                   <a
                     href={link.href}
                     onClick={() => setOpen(false)}
@@ -112,6 +145,10 @@ export default function Navbar() {
                   </a>
                 </li>
               ))}
+              {/* language toggle — mobile, inside the menu */}
+              <li className="px-4 py-2">
+                <LanguageToggle className="w-fit" />
+              </li>
               <li>
                 <a
                   href={nav.cta.href}
