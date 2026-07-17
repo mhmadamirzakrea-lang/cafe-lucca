@@ -228,6 +228,12 @@ export const businessConfig = {
       demoNote: 'Demo only — no real checkout.', // ⇐ EDIT
       openLabel: 'Open cart', // ⇐ EDIT  (screen-reader label for the header icon)
       removeLabel: 'Remove', // ⇐ EDIT  (screen-reader label)
+      // Order-confirmation screen (shown after Checkout).
+      confirmedTitle: 'Order Confirmed!', // ⇐ EDIT
+      confirmedText: 'Thanks — your order is being prepared. See you at Café Lucca!', // ⇐ EDIT
+      orderLabel: 'Order', // ⇐ EDIT  (prefix before the order number, e.g. "Order #4821")
+      totalPaidLabel: 'Total paid', // ⇐ EDIT
+      doneLabel: 'Done', // ⇐ EDIT
     },
 
     footer: {
@@ -435,6 +441,11 @@ export const businessConfig = {
       demoNote: 'Alleen demo — geen echte afrekening.', // ⇐ EDIT
       openLabel: 'Open winkelmandje', // ⇐ EDIT
       removeLabel: 'Verwijderen', // ⇐ EDIT
+      confirmedTitle: 'Bestelling bevestigd!', // ⇐ EDIT
+      confirmedText: 'Bedankt — je bestelling wordt bereid. Tot bij Café Lucca!', // ⇐ EDIT
+      orderLabel: 'Bestelling', // ⇐ EDIT
+      totalPaidLabel: 'Totaal betaald', // ⇐ EDIT
+      doneLabel: 'Klaar', // ⇐ EDIT
     },
 
     footer: {

@@ -34,6 +34,8 @@ export function CartProvider({ children }) {
     setItems((prev) => prev.filter((p) => p.name !== name))
   }, [])
 
+  const clearCart = useCallback(() => setItems([]), [])
+
   const openCart = useCallback(() => setIsOpen(true), [])
   const closeCart = useCallback(() => setIsOpen(false), [])
 
@@ -41,8 +43,19 @@ export function CartProvider({ children }) {
   const total = useMemo(() => items.reduce((s, p) => s + p.qty * p.price, 0), [items])
 
   const value = useMemo(
-    () => ({ items, addItem, changeQty, removeItem, isOpen, openCart, closeCart, count, total }),
-    [items, addItem, changeQty, removeItem, isOpen, openCart, closeCart, count, total],
+    () => ({
+      items,
+      addItem,
+      changeQty,
+      removeItem,
+      clearCart,
+      isOpen,
+      openCart,
+      closeCart,
+      count,
+      total,
+    }),
+    [items, addItem, changeQty, removeItem, clearCart, isOpen, openCart, closeCart, count, total],
   )
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>
