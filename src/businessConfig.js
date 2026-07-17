@@ -83,6 +83,19 @@ export const businessConfig = {
         { icon: 'Flame', label: 'Expertly Roasted' }, // ⇐ EDIT
         { icon: 'Heart', label: 'Made With Love' }, // ⇐ EDIT
       ],
+      // Words looped in the infinite marquee across the hero's lower area.
+      marquee: [
+        'Espresso', 'Cappuccino', 'Cold Brew', 'Flat White', // ⇐ EDIT
+        'Mocha', 'Latte', 'Macchiato', 'Affogato', // ⇐ EDIT
+      ],
+      // Count-up stats row. `value` is the target number; `prefix`/`suffix`
+      // wrap it (e.g. "2,400+", "4.9★"); `label` sits beneath.
+      stats: [
+        { value: 2400, prefix: '', suffix: '+', label: 'Happy Regulars' }, // ⇐ EDIT
+        { value: 15, prefix: '', suffix: '', label: 'Coffee Varieties' }, // ⇐ EDIT
+        { value: 10, prefix: '', suffix: '+', label: 'Years of Pour' }, // ⇐ EDIT
+        { value: 4.9, prefix: '', suffix: '★', label: 'Average Rating' }, // ⇐ EDIT
+      ],
     },
 
     about: {
@@ -270,6 +283,16 @@ export const businessConfig = {
         { icon: 'Bean', label: 'Premium bonen' }, // ⇐ EDIT
         { icon: 'Flame', label: 'Vakkundig gebrand' }, // ⇐ EDIT
         { icon: 'Heart', label: 'Met liefde gemaakt' }, // ⇐ EDIT
+      ],
+      marquee: [
+        'Espresso', 'Cappuccino', 'Cold Brew', 'Flat White', // ⇐ EDIT
+        'Mocha', 'Latte', 'Macchiato', 'Affogato', // ⇐ EDIT
+      ],
+      stats: [
+        { value: 2400, prefix: '', suffix: '+', label: 'Vaste gasten' }, // ⇐ EDIT
+        { value: 15, prefix: '', suffix: '', label: 'Koffievariaties' }, // ⇐ EDIT
+        { value: 10, prefix: '', suffix: '+', label: 'Jaar vakmanschap' }, // ⇐ EDIT
+        { value: 4.9, prefix: '', suffix: '★', label: 'Gemiddelde score' }, // ⇐ EDIT
       ],
     },
 

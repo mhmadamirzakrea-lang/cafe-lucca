@@ -9,6 +9,8 @@ import {
 import { Bean, Flame, Heart, Coffee, Leaf } from 'lucide-react'
 import { businessConfig } from '../businessConfig'
 import { useLang } from '../LanguageContext'
+import CoffeeMarquee from './CoffeeMarquee'
+import StatsRow from './StatsRow'
 
 const iconMap = { Bean, Flame, Heart, Coffee, Leaf }
 
@@ -244,6 +246,22 @@ export default function Hero() {
             )}
           </div>
         </div>
+      </div>
+
+      {/* ── Lower area: infinite marquee + count-up stats fill the dead space
+           and pull the eye down toward the menu ─────────────────────────── */}
+      <div className="relative z-10 mt-16 sm:mt-20">
+        <CoffeeMarquee words={hero.marquee} />
+
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.4 }}
+          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+          className="mx-auto mt-14 max-w-5xl border-t border-cream/10 px-5 pt-12 sm:px-8"
+        >
+          <StatsRow stats={hero.stats} />
+        </motion.div>
       </div>
     </section>
   )
