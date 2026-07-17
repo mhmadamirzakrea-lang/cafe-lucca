@@ -124,9 +124,9 @@ export default function Hero() {
         className="pointer-events-none absolute -bottom-20 -left-32 z-0 hidden w-[26rem] rotate-[15deg] opacity-50 blur-[2.5px] md:block"
       />
 
-      <div className="mx-auto grid max-w-7xl items-center gap-8 px-5 sm:px-8 md:grid-cols-2 md:gap-4">
+      <div className="mx-auto grid max-w-7xl items-center gap-8 px-5 sm:px-8 lg:grid-cols-2 lg:gap-4">
         {/* ── Left: copy ─────────────────────────────────────────────────── */}
-        <div className="relative z-30 text-center md:text-left">
+        <div className="relative z-30 text-center lg:text-left">
           <motion.p
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
@@ -154,7 +154,7 @@ export default function Hero() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.4 }}
-            className="mx-auto mt-6 max-w-md text-lg leading-relaxed text-cream-muted md:mx-0"
+            className="mx-auto mt-6 max-w-md text-lg leading-relaxed text-cream-muted lg:mx-0"
           >
             {hero.subhead}
           </motion.p>
@@ -163,7 +163,7 @@ export default function Hero() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.55 }}
-            className="mt-9 flex flex-col items-center gap-3 sm:flex-row md:justify-start"
+            className="mt-9 flex flex-col items-center gap-3 sm:flex-row sm:justify-center lg:justify-start"
           >
             <a
               href={hero.primaryCta.href}
@@ -185,7 +185,7 @@ export default function Hero() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.7, delay: 0.75 }}
-              className="mt-10 flex flex-wrap items-center justify-center gap-x-7 gap-y-4 md:justify-start"
+              className="mt-10 flex flex-wrap items-center justify-center gap-x-7 gap-y-4 lg:justify-start"
             >
               {hero.badges.map((badge) => {
                 const Icon = iconMap[badge.icon] || Coffee
@@ -202,14 +202,17 @@ export default function Hero() {
           )}
         </div>
 
-        {/* ── Right: breaking-frame cup + steam ──────────────────────────── */}
-        <div className="relative z-10 flex justify-center md:justify-end">
-          {/* container is intentionally short; the cup image scales beyond it */}
-          <div className="relative h-[360px] w-[300px] sm:h-[440px] sm:w-[380px] md:h-[480px]">
+        {/* ── Right: cup + steam. On mobile/tablet the cup is contained in a
+             viewport-sized box (stays fully visible); on lg+ desktop it scales
+             up and breaks past the frame. ─────────────────────────────────── */}
+        <div className="relative z-10 mt-2 flex justify-center sm:mt-4 lg:mt-0 lg:justify-end">
+          {/* box matches the cup's aspect ratio so the cutout always fits;
+              on lg it becomes a fixed short box the cup can overflow from */}
+          <div className="relative aspect-[1122/1402] w-[72vw] max-w-[280px] sm:max-w-[320px] lg:aspect-auto lg:h-[480px] lg:w-[380px] lg:max-w-none">
             {/* warm ambient light behind the cup — soft caramel radial that
                 seats the cutout IN the scene (same hue family as the page) */}
             <div
-              className="absolute left-1/2 top-1/2 -z-10 h-80 w-80 -translate-x-1/2 -translate-y-1/2 rounded-full blur-2xl sm:h-[26rem] sm:w-[26rem]"
+              className="absolute left-1/2 top-1/2 -z-10 h-[115%] w-[115%] -translate-x-1/2 -translate-y-1/2 rounded-full blur-2xl lg:h-[26rem] lg:w-[26rem]"
               style={{
                 background:
                   'radial-gradient(circle, color-mix(in srgb, var(--color-caramel) 26%, transparent), color-mix(in srgb, var(--color-caramel) 10%, transparent) 50%, transparent 72%)',
@@ -218,28 +221,29 @@ export default function Hero() {
             />
 
             {/* steam wisps */}
-            <div className="absolute left-1/2 top-4 h-24 w-40 -translate-x-1/2 sm:top-2">
+            <div className="absolute left-1/2 top-2 h-24 w-40 -translate-x-1/2">
               <Steam delay={0} x={-26} scale={0.9} />
               <Steam delay={1.4} x={0} scale={1.15} />
               <Steam delay={2.6} x={26} scale={0.85} />
             </div>
 
-            {/* the cup: FULLY STATIC (no float/parallax). It still OVERFLOWS
-                its container upward/outward to break the hero frame; a
-                feathered mask melts its lower/outer edges into the dark bg,
-                and a slight brightness pull-down softens the white rim. */}
+            {/* the cup: FULLY STATIC (no float/parallax). Bottom-anchored and
+                horizontally centered; a feathered mask melts its lower/outer
+                edges into the dark bg, and brightness-95 softens the white rim.
+                w-[104%] keeps a hair of overflow on small screens; on lg it
+                scales to 152% to break past the frame. */}
             {!cupHidden && (
               <img
                 src={decor.heroCup}
                 onError={() => setCupHidden(true)}
                 alt={hero.cupAlt}
-                className="absolute left-1/2 bottom-0 w-[135%] max-w-none -translate-x-1/2 drop-shadow-cup brightness-95 sm:w-[152%]"
+                className="absolute bottom-0 left-1/2 w-[104%] max-w-none -translate-x-1/2 drop-shadow-cup brightness-95 lg:w-[152%]"
                 style={{
                   WebkitMaskImage:
-                    'linear-gradient(to bottom, black 0%, black 74%, transparent 98%), linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%)',
+                    'linear-gradient(to bottom, black 0%, black 78%, transparent 99%), linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%)',
                   WebkitMaskComposite: 'source-in',
                   maskImage:
-                    'linear-gradient(to bottom, black 0%, black 74%, transparent 98%), linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%)',
+                    'linear-gradient(to bottom, black 0%, black 78%, transparent 99%), linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%)',
                   maskComposite: 'intersect',
                 }}
               />
