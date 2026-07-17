@@ -1,17 +1,21 @@
 import { useEffect, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { X, Plus, Minus, Trash2, ShoppingBag, Check } from 'lucide-react'
+import { X, Plus, Minus, Trash2, ShoppingBag, Check, Loader2, ArrowLeft } from 'lucide-react'
 import { businessConfig } from '../businessConfig'
 import { useLang } from '../LanguageContext'
 import { useCart } from '../CartContext'
 
+const emptyForm = { name: '', email: '', pickup: '', note: '' }
+
 export default function CartDrawer() {
-  const { currency } = businessConfig
+  const { currency, brand, formspreeEndpoint } = businessConfig
   const { cart } = useLang().content
   const { items, changeQty, removeItem, clearCart, isOpen, closeCart, count, total } = useCart()
 
-  // Snapshot of a placed order; when set, the drawer shows the confirmation view.
-  const [confirmation, setConfirmation] = useState(null)
+  const [step, setStep] = useState('cart') // 'cart' | 'details' | 'confirmation'
+  const [status, setStatus] = useState('idle') // 'idle' | 'sending' | 'error'
+  const [form, setForm] = useState(emptyForm)
+  const [confirmation, setConfirmation] = useState(null) // snapshot of placed order
 
   // close on Escape while open
   useEffect(() => {
@@ -21,33 +25,75 @@ export default function CartDrawer() {
     return () => window.removeEventListener('keydown', onKey)
   }, [isOpen, closeCart])
 
-  // reset the confirmation view whenever the drawer fully closes
+  // reset the whole flow whenever the drawer fully closes
   useEffect(() => {
-    if (!isOpen) setConfirmation(null)
+    if (!isOpen) {
+      setStep('cart')
+      setStatus('idle')
+      setConfirmation(null)
+      setForm(emptyForm)
+    }
   }, [isOpen])
 
   const money = (n) => `${currency}${n.toFixed(2)}`
+  const setField = (k) => (e) => setForm((f) => ({ ...f, [k]: e.target.value }))
 
-  const handleCheckout = () => {
-    // capture the order, then empty the cart (badge -> 0) and show confirmation
-    setConfirmation({
-      items: items.map((p) => ({ ...p })),
-      total,
-      orderNo: Math.floor(1000 + Math.random() * 9000),
-    })
-    clearCart()
+  const handlePlaceOrder = async (e) => {
+    e.preventDefault()
+    setStatus('sending')
+    const orderNo = Math.floor(1000 + Math.random() * 9000)
+    const itemsText = items
+      .map((i) => `${i.qty} × ${i.name} — ${money(i.price)} ea = ${money(i.price * i.qty)}`)
+      .join('\n')
+
+    const payload = {
+      orderNumber: orderNo,
+      name: form.name,
+      email: form.email,
+      pickupTime: form.pickup,
+      note: form.note || '—',
+      items: itemsText,
+      total: money(total),
+      _replyto: form.email,
+      _subject: `New ${brand.name} Order #${orderNo}`,
+    }
+
+    try {
+      const res = await fetch(formspreeEndpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(payload),
+      })
+      if (!res.ok) throw new Error('Request failed')
+      // success: snapshot the order, empty the cart (badge -> 0), show confirmation
+      setConfirmation({
+        items: items.map((p) => ({ ...p })),
+        total,
+        orderNo,
+        email: form.email,
+      })
+      clearCart()
+      setStatus('idle')
+      setStep('confirmation')
+    } catch {
+      // failure: keep the cart + details, let them retry
+      setStatus('error')
+    }
   }
 
   const handleDone = () => {
-    closeCart() // the effect above clears `confirmation` on close
+    closeCart() // the close effect resets step/status/confirmation/form
     clearCart()
   }
+
+  const headerLabel = confirmation ? cart.confirmedTitle : cart.title
+  const inputClass =
+    'w-full rounded-xl border border-cream/15 bg-espresso/50 px-4 py-3 text-sm text-cream placeholder-cream/35 transition-colors focus:border-caramel focus:ring-2 focus:ring-caramel/30'
 
   return (
     <AnimatePresence>
       {isOpen && (
         <>
-          {/* backdrop */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -58,7 +104,6 @@ export default function CartDrawer() {
             aria-hidden="true"
           />
 
-          {/* drawer */}
           <motion.aside
             initial={{ x: '100%' }}
             animate={{ x: 0 }}
@@ -66,15 +111,28 @@ export default function CartDrawer() {
             transition={{ type: 'spring', stiffness: 320, damping: 36 }}
             role="dialog"
             aria-modal="true"
-            aria-label={confirmation ? cart.confirmedTitle : cart.title}
+            aria-label={headerLabel}
             className="fixed inset-y-0 right-0 z-[61] flex w-full max-w-md flex-col border-l border-cream/10 bg-mocha text-cream shadow-2xl"
           >
             {/* header */}
             <div className="flex items-center justify-between border-b border-cream/10 px-6 py-5">
               <h2 className="font-display flex items-center gap-2.5 text-2xl font-semibold text-cream">
+                {step === 'details' && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setStep('cart')
+                      setStatus('idle')
+                    }}
+                    aria-label={cart.backLabel}
+                    className="grid h-8 w-8 place-items-center rounded-full text-cream-muted transition-colors hover:bg-cream/10 hover:text-cream"
+                  >
+                    <ArrowLeft className="h-5 w-5" />
+                  </button>
+                )}
                 <ShoppingBag className="h-6 w-6 text-caramel" strokeWidth={1.8} />
-                {cart.title}
-                {!confirmation && count > 0 && (
+                {step === 'details' ? cart.detailsTitle : cart.title}
+                {step === 'cart' && count > 0 && (
                   <span className="text-lg text-cream-muted">({count})</span>
                 )}
               </h2>
@@ -88,9 +146,10 @@ export default function CartDrawer() {
               </button>
             </div>
 
-            {/* body — smooth swap between cart view and confirmation view */}
+            {/* body — smooth swap between steps */}
             <AnimatePresence mode="wait" initial={false}>
-              {confirmation ? (
+              {/* ── Confirmation ─────────────────────────────────────────── */}
+              {step === 'confirmation' && confirmation ? (
                 <motion.div
                   key="confirmation"
                   initial={{ opacity: 0, x: 24 }}
@@ -99,7 +158,6 @@ export default function CartDrawer() {
                   transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
                   className="flex flex-1 flex-col overflow-y-auto px-6 py-8 text-center"
                 >
-                  {/* popping check badge */}
                   <motion.span
                     initial={{ scale: 0, rotate: -25 }}
                     animate={{ scale: 1, rotate: 0 }}
@@ -118,8 +176,10 @@ export default function CartDrawer() {
                   <p className="mt-4 text-sm font-semibold tracking-wide text-caramel">
                     {cart.orderLabel} #{confirmation.orderNo}
                   </p>
+                  <p className="mx-auto mt-2 max-w-xs text-xs leading-relaxed text-cream-muted">
+                    {cart.sentToNote.replace('{email}', confirmation.email)}
+                  </p>
 
-                  {/* order summary */}
                   <ul className="mt-8 space-y-2.5 border-t border-cream/10 pt-6 text-left">
                     {confirmation.items.map((item) => (
                       <li key={item.name} className="flex items-center justify-between gap-3 text-sm">
@@ -147,7 +207,106 @@ export default function CartDrawer() {
                     {cart.doneLabel}
                   </button>
                 </motion.div>
-              ) : items.length === 0 ? (
+              ) : /* ── Details form ────────────────────────────────────────── */
+              step === 'details' ? (
+                <motion.form
+                  key="details"
+                  onSubmit={handlePlaceOrder}
+                  initial={{ opacity: 0, x: 24 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  exit={{ opacity: 0, x: -24 }}
+                  transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                  className="flex min-h-0 flex-1 flex-col"
+                >
+                  <div className="flex-1 space-y-4 overflow-y-auto px-6 py-6">
+                    <label className="block">
+                      <span className="mb-1.5 block text-sm font-medium text-cream-muted">
+                        {cart.nameLabel}
+                      </span>
+                      <input
+                        type="text"
+                        required
+                        value={form.name}
+                        onChange={setField('name')}
+                        placeholder={cart.namePlaceholder}
+                        className={inputClass}
+                      />
+                    </label>
+                    <label className="block">
+                      <span className="mb-1.5 block text-sm font-medium text-cream-muted">
+                        {cart.emailLabel}
+                      </span>
+                      <input
+                        type="email"
+                        required
+                        value={form.email}
+                        onChange={setField('email')}
+                        placeholder={cart.emailPlaceholder}
+                        className={inputClass}
+                      />
+                    </label>
+                    <label className="block">
+                      <span className="mb-1.5 block text-sm font-medium text-cream-muted">
+                        {cart.pickupLabel}
+                      </span>
+                      <input
+                        type="time"
+                        required
+                        value={form.pickup}
+                        onChange={setField('pickup')}
+                        className={`${inputClass} [color-scheme:dark]`}
+                      />
+                    </label>
+                    <label className="block">
+                      <span className="mb-1.5 block text-sm font-medium text-cream-muted">
+                        {cart.noteLabel}
+                      </span>
+                      <textarea
+                        rows={2}
+                        value={form.note}
+                        onChange={setField('note')}
+                        placeholder={cart.notePlaceholder}
+                        className={`${inputClass} resize-none`}
+                      />
+                    </label>
+                  </div>
+
+                  {/* footer: total + place order */}
+                  <div className="border-t border-cream/10 px-6 py-5">
+                    <div className="mb-4 flex items-baseline justify-between">
+                      <span className="text-lg font-medium text-cream-muted">{cart.total}</span>
+                      <span className="font-display text-2xl font-semibold text-cream">
+                        {money(total)}
+                      </span>
+                    </div>
+
+                    {status === 'error' && (
+                      <p
+                        role="alert"
+                        className="mb-3 rounded-xl border border-terracotta/40 bg-terracotta/15 px-4 py-3 text-center text-sm text-cream"
+                      >
+                        {cart.errorText}
+                      </p>
+                    )}
+
+                    <button
+                      type="submit"
+                      disabled={status === 'sending'}
+                      className="flex w-full items-center justify-center gap-2 rounded-full bg-caramel py-3.5 text-center text-base font-semibold text-espresso transition-all hover:bg-terracotta hover:text-cream disabled:cursor-not-allowed disabled:opacity-70 disabled:hover:bg-caramel disabled:hover:text-espresso"
+                    >
+                      {status === 'sending' ? (
+                        <>
+                          <Loader2 className="h-5 w-5 animate-spin" />
+                          {cart.placingOrder}
+                        </>
+                      ) : (
+                        cart.placeOrder
+                      )}
+                    </button>
+                  </div>
+                </motion.form>
+              ) : /* ── Empty cart ──────────────────────────────────────────── */
+              items.length === 0 ? (
                 <motion.div
                   key="empty"
                   initial={{ opacity: 0 }}
@@ -163,6 +322,7 @@ export default function CartDrawer() {
                   <p className="text-sm text-cream-muted">{cart.emptyHint}</p>
                 </motion.div>
               ) : (
+                /* ── Cart list ───────────────────────────────────────────── */
                 <motion.div
                   key="cart"
                   initial={{ opacity: 0 }}
@@ -179,7 +339,6 @@ export default function CartDrawer() {
                           <p className="mt-0.5 text-sm text-cream-muted">{money(item.price)}</p>
                         </div>
 
-                        {/* qty stepper */}
                         <div className="flex items-center gap-1 rounded-full border border-cream/15 p-1">
                           <button
                             type="button"
@@ -202,7 +361,6 @@ export default function CartDrawer() {
                           </button>
                         </div>
 
-                        {/* line price + remove */}
                         <div className="flex w-20 flex-col items-end">
                           <span className="font-display font-semibold text-caramel">
                             {money(item.price * item.qty)}
@@ -220,7 +378,6 @@ export default function CartDrawer() {
                     ))}
                   </ul>
 
-                  {/* footer */}
                   <div className="border-t border-cream/10 px-6 py-5">
                     <div className="flex items-baseline justify-between">
                       <span className="text-lg font-medium text-cream-muted">{cart.total}</span>
@@ -230,12 +387,11 @@ export default function CartDrawer() {
                     </div>
                     <button
                       type="button"
-                      onClick={handleCheckout}
+                      onClick={() => setStep('details')}
                       className="mt-4 w-full rounded-full bg-caramel py-3.5 text-center text-base font-semibold text-espresso transition-all hover:bg-terracotta hover:text-cream"
                     >
                       {cart.checkout}
                     </button>
-                    <p className="mt-3 text-center text-xs text-cream-muted">{cart.demoNote}</p>
                   </div>
                 </motion.div>
               )}

@@ -28,6 +28,10 @@ export const businessConfig = {
   // ── Currency ─────────────────────────────────────────────────────────────
   currency: '$', // ⇐ EDIT  (prepended to every price, both languages)
 
+  // ── Order email endpoint (Formspree) ─────────────────────────────────────
+  // Checkout POSTs the order here as JSON. Paste your own Formspree form URL.
+  formspreeEndpoint: 'https://formspree.io/f/mbdngppj', // ⇐ EDIT
+
   // ── Languages available in the navbar toggle ─────────────────────────────
   languages: [
     { code: 'en', label: 'EN' }, // ⇐ EDIT
@@ -228,9 +232,24 @@ export const businessConfig = {
       demoNote: 'Demo only — no real checkout.', // ⇐ EDIT
       openLabel: 'Open cart', // ⇐ EDIT  (screen-reader label for the header icon)
       removeLabel: 'Remove', // ⇐ EDIT  (screen-reader label)
-      // Order-confirmation screen (shown after Checkout).
+      // Details step (collected before placing the order).
+      detailsTitle: 'Your details', // ⇐ EDIT
+      nameLabel: 'Name', // ⇐ EDIT
+      namePlaceholder: 'Your name', // ⇐ EDIT
+      emailLabel: 'Email', // ⇐ EDIT
+      emailPlaceholder: 'you@example.com', // ⇐ EDIT
+      pickupLabel: 'Pickup time', // ⇐ EDIT
+      noteLabel: 'Note (optional)', // ⇐ EDIT
+      notePlaceholder: 'Any special requests?', // ⇐ EDIT
+      backLabel: 'Back', // ⇐ EDIT
+      placeOrder: 'Place Order', // ⇐ EDIT
+      placingOrder: 'Placing order…', // ⇐ EDIT  (spinner button label)
+      errorText: 'Something went wrong — please try again.', // ⇐ EDIT
+      // Order-confirmation screen (shown after a successful order).
       confirmedTitle: 'Order Confirmed!', // ⇐ EDIT
       confirmedText: 'Thanks — your order is being prepared. See you at Café Lucca!', // ⇐ EDIT
+      // {email} is replaced with the customer's address.
+      sentToNote: 'A confirmation has been sent to {email}.', // ⇐ EDIT
       orderLabel: 'Order', // ⇐ EDIT  (prefix before the order number, e.g. "Order #4821")
       totalPaidLabel: 'Total paid', // ⇐ EDIT
       doneLabel: 'Done', // ⇐ EDIT
@@ -441,8 +460,21 @@ export const businessConfig = {
       demoNote: 'Alleen demo — geen echte afrekening.', // ⇐ EDIT
       openLabel: 'Open winkelmandje', // ⇐ EDIT
       removeLabel: 'Verwijderen', // ⇐ EDIT
+      detailsTitle: 'Je gegevens', // ⇐ EDIT
+      nameLabel: 'Naam', // ⇐ EDIT
+      namePlaceholder: 'Je naam', // ⇐ EDIT
+      emailLabel: 'E-mail', // ⇐ EDIT
+      emailPlaceholder: 'jij@voorbeeld.nl', // ⇐ EDIT
+      pickupLabel: 'Afhaaltijd', // ⇐ EDIT
+      noteLabel: 'Opmerking (optioneel)', // ⇐ EDIT
+      notePlaceholder: 'Speciale wensen?', // ⇐ EDIT
+      backLabel: 'Terug', // ⇐ EDIT
+      placeOrder: 'Bestelling plaatsen', // ⇐ EDIT
+      placingOrder: 'Bezig met plaatsen…', // ⇐ EDIT
+      errorText: 'Er ging iets mis — probeer het opnieuw.', // ⇐ EDIT
       confirmedTitle: 'Bestelling bevestigd!', // ⇐ EDIT
       confirmedText: 'Bedankt — je bestelling wordt bereid. Tot bij Café Lucca!', // ⇐ EDIT
+      sentToNote: 'Er is een bevestiging gestuurd naar {email}.', // ⇐ EDIT
       orderLabel: 'Bestelling', // ⇐ EDIT
       totalPaidLabel: 'Totaal betaald', // ⇐ EDIT
       doneLabel: 'Klaar', // ⇐ EDIT
