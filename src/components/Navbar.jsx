@@ -1,7 +1,39 @@
 import { useEffect, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
+import { ShoppingBag } from 'lucide-react'
 import { businessConfig } from '../businessConfig'
 import { useLang } from '../LanguageContext'
+import { useCart } from '../CartContext'
+
+// Header cart icon with a live caramel count badge.
+function CartButton() {
+  const { count, openCart } = useCart()
+  const { cart } = useLang().content
+  return (
+    <button
+      type="button"
+      onClick={openCart}
+      aria-label={`${cart.openLabel} (${count})`}
+      className="relative grid h-10 w-10 place-items-center rounded-full text-cream transition-colors hover:text-caramel"
+    >
+      <ShoppingBag className="h-6 w-6" strokeWidth={1.7} />
+      <AnimatePresence>
+        {count > 0 && (
+          <motion.span
+            key={count}
+            initial={{ scale: 0 }}
+            animate={{ scale: 1 }}
+            exit={{ scale: 0 }}
+            transition={{ type: 'spring', stiffness: 500, damping: 22 }}
+            className="absolute -right-0.5 -top-0.5 grid h-5 min-w-[1.25rem] place-items-center rounded-full bg-caramel px-1 text-[11px] font-bold text-espresso"
+          >
+            {count}
+          </motion.span>
+        )}
+      </AnimatePresence>
+    </button>
+  )
+}
 
 // EN / NL switcher — active language highlighted in caramel.
 function LanguageToggle({ className = '' }) {
@@ -36,6 +68,7 @@ export default function Navbar() {
   const { brand } = businessConfig
   const { content } = useLang()
   const { nav } = content
+  const { openCart } = useCart()
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
 
@@ -96,16 +129,20 @@ export default function Navbar() {
             ))}
           </ul>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 sm:gap-3">
             {/* language toggle — desktop, next to the CTA */}
             <LanguageToggle className="hidden md:flex" />
 
-            <a
-              href={nav.cta.href}
+            {/* cart icon — always visible (mobile + desktop) */}
+            <CartButton />
+
+            <button
+              type="button"
+              onClick={openCart}
               className="hidden rounded-full bg-caramel px-5 py-2.5 text-sm font-semibold text-espresso shadow-sm transition-all hover:bg-terracotta hover:text-cream hover:shadow-md sm:inline-block"
             >
               {nav.cta.label}
-            </a>
+            </button>
 
             {/* Mobile toggle */}
             <button
@@ -150,13 +187,16 @@ export default function Navbar() {
                 <LanguageToggle className="w-fit" />
               </li>
               <li>
-                <a
-                  href={nav.cta.href}
-                  onClick={() => setOpen(false)}
-                  className="mt-2 block rounded-full bg-caramel px-4 py-3 text-center text-base font-semibold text-espresso"
+                <button
+                  type="button"
+                  onClick={() => {
+                    setOpen(false)
+                    openCart()
+                  }}
+                  className="mt-2 block w-full rounded-full bg-caramel px-4 py-3 text-center text-base font-semibold text-espresso"
                 >
                   {nav.cta.label}
-                </a>
+                </button>
               </li>
             </ul>
           </motion.div>

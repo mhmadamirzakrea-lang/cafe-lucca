@@ -1,11 +1,12 @@
 import { useRef, useState } from 'react'
 import { motion, useScroll, useTransform } from 'framer-motion'
-import { ShoppingCart, ArrowRight } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import { businessConfig } from '../businessConfig'
 import { useLang } from '../LanguageContext'
 import { resolveDrinkImage } from '../lib/drinkImages'
 import Reveal from './Reveal'
 import DrinkPlaceholder from './DrinkPlaceholder'
+import AddToCartButton from './AddToCartButton'
 import { ArrowLeftIcon, ArrowRightIcon } from './icons'
 
 function ProductCard({ product, currency }) {
@@ -58,13 +59,7 @@ function ProductCard({ product, currency }) {
         <p className="mt-2 flex-1 text-sm leading-relaxed text-cream-muted">{product.desc}</p>
 
         <div className="mt-4 flex justify-end">
-          <button
-            type="button"
-            aria-label={`Add ${product.name} to order`}
-            className="grid h-10 w-10 place-items-center rounded-full bg-caramel text-espresso transition-all hover:scale-105 hover:bg-cream active:scale-95"
-          >
-            <ShoppingCart className="h-4.5 w-4.5" strokeWidth={1.9} />
-          </button>
+          <AddToCartButton item={{ name: product.name, price: product.price }} />
         </div>
       </div>
     </motion.article>

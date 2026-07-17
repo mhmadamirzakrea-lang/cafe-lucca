@@ -1,11 +1,11 @@
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { ShoppingCart } from 'lucide-react'
 import { businessConfig } from '../businessConfig'
 import { useLang } from '../LanguageContext'
 import { resolveDrinkImage } from '../lib/drinkImages'
 import Reveal from './Reveal'
 import DrinkPlaceholder from './DrinkPlaceholder'
+import AddToCartButton from './AddToCartButton'
 import { ChevronDownIcon } from './icons'
 
 function MenuCard({ item, currency }) {
@@ -60,13 +60,7 @@ function MenuCard({ item, currency }) {
         <p className="mt-2 flex-1 text-sm leading-relaxed text-cream-muted">{item.desc}</p>
 
         <div className="mt-4 flex justify-end">
-          <button
-            type="button"
-            aria-label={`Add ${item.name} to order`}
-            className="grid h-10 w-10 place-items-center rounded-full bg-caramel text-espresso transition-all hover:scale-105 hover:bg-cream active:scale-95"
-          >
-            <ShoppingCart className="h-4.5 w-4.5" strokeWidth={1.9} />
-          </button>
+          <AddToCartButton item={{ name: item.name, price: item.price }} />
         </div>
       </div>
     </motion.article>

@@ -219,6 +219,17 @@ export const businessConfig = {
       successMessage: 'Welcome in — check your inbox for a little something.', // ⇐ EDIT
     },
 
+    cart: {
+      title: 'Your Cart', // ⇐ EDIT
+      empty: 'Your cart is empty', // ⇐ EDIT
+      emptyHint: 'Add a drink from the menu to get started.', // ⇐ EDIT
+      total: 'Total', // ⇐ EDIT
+      checkout: 'Checkout', // ⇐ EDIT
+      demoNote: 'Demo only — no real checkout.', // ⇐ EDIT
+      openLabel: 'Open cart', // ⇐ EDIT  (screen-reader label for the header icon)
+      removeLabel: 'Remove', // ⇐ EDIT  (screen-reader label)
+    },
+
     footer: {
       blurb: 'A warm, cozy specialty coffee house. Slow mornings encouraged.', // ⇐ EDIT
       columns: [
@@ -413,6 +424,17 @@ export const businessConfig = {
       placeholder: 'jij@voorbeeld.nl', // ⇐ EDIT
       buttonLabel: 'Aanmelden', // ⇐ EDIT
       successMessage: 'Welkom — check je inbox voor een kleine attentie.', // ⇐ EDIT
+    },
+
+    cart: {
+      title: 'Je winkelmandje', // ⇐ EDIT
+      empty: 'Je winkelmandje is leeg', // ⇐ EDIT
+      emptyHint: 'Voeg een drankje uit het menu toe om te beginnen.', // ⇐ EDIT
+      total: 'Totaal', // ⇐ EDIT
+      checkout: 'Afrekenen', // ⇐ EDIT
+      demoNote: 'Alleen demo — geen echte afrekening.', // ⇐ EDIT
+      openLabel: 'Open winkelmandje', // ⇐ EDIT
+      removeLabel: 'Verwijderen', // ⇐ EDIT
     },
 
     footer: {
